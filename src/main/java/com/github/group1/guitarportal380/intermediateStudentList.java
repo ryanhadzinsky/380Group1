@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.github.group1.guitarportal380;
 
@@ -9,19 +9,15 @@ package com.github.group1.guitarportal380;
  *
  * @author cedri
  */
-public class intermediateStudentList extends javax.swing.JFrame {
-    
+public class intermediateStudentList extends javax.swing.JPanel {
     
 
     /**
      * Creates new form classOverviewFrames
      */
     public intermediateStudentList() {
-        initComponents();          
-        backButton.addActionListener(e -> dispose());
-     
+        initComponents();
     }
-    
     public void addStudent(String studentID,
         String firstName, String lastName) {
 
@@ -36,13 +32,6 @@ public class intermediateStudentList extends javax.swing.JFrame {
     });
     
     } 
-    
-    
-public static void main(String[] args) {
-    java.awt.EventQueue.invokeLater(
-        () -> new intermediateStudentList().setVisible(true)
-    );
-}
     
     
     
@@ -60,10 +49,8 @@ public static void main(String[] args) {
         jScrollPane3 = new javax.swing.JScrollPane();
         intermediateStudentTable = new javax.swing.JTable();
         boxClasses = new javax.swing.JComboBox<>();
-        jLabel2 = new javax.swing.JLabel();
+        classLabel = new javax.swing.JLabel();
         backButton = new javax.swing.JButton();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Intermediate Student List");
@@ -81,25 +68,25 @@ public static void main(String[] args) {
         boxClasses.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Lead Techniques", "Ear Training", "Major And Minor Scales", "Rhythm, Groove & Time Signatures", " ", " ", " " }));
         boxClasses.addActionListener(this::boxClassesActionPerformed);
 
-        jLabel2.setText("Class:");
+        classLabel.setText("Class:");
 
         backButton.setText("Back to overview");
         backButton.addActionListener(this::backButtonActionPerformed);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(97, 97, 97)
+                .addGap(12, 12, 12)
                 .addComponent(backButton)
-                .addGap(116, 116, 116)
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 519, Short.MAX_VALUE)
-                .addGap(73, 73, 73)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(81, 81, 81)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 487, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(boxClasses, 0, 188, Short.MAX_VALUE)
-                .addGap(20, 20, 20))
+                .addComponent(classLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(boxClasses, 0, 157, Short.MAX_VALUE)
+                .addGap(12, 12, 12))
             .addComponent(jScrollPane3)
         );
         layout.setVerticalGroup(
@@ -107,14 +94,12 @@ public static void main(String[] args) {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(boxClasses, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2)
+                    .addComponent(classLabel)
                     .addComponent(jLabel1)
                     .addComponent(backButton))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 617, Short.MAX_VALUE))
         );
-
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void boxClassesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxClassesActionPerformed
@@ -125,17 +110,12 @@ public static void main(String[] args) {
         // TODO add your handling code here:
     }//GEN-LAST:event_backButtonActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
- 
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backButton;
     private javax.swing.JComboBox<String> boxClasses;
+    private javax.swing.JLabel classLabel;
     private javax.swing.JTable intermediateStudentTable;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane3;
     // End of variables declaration//GEN-END:variables
 }

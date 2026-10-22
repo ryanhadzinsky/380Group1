@@ -1,4 +1,4 @@
-package com.group1.guitarportal380;
+package com.github.group1.guitarportal380;
 
 
 

@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.github.group1.guitarportal380;
 
@@ -8,19 +8,16 @@ package com.github.group1.guitarportal380;
  *
  * @author cedri
  */
-public class advancedStudentList extends javax.swing.JFrame {
+public class advancedStudentList extends javax.swing.JPanel {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(advancedStudentList.class.getName());
 
     /**
      * Creates new form advancedStudentList
      */
     public advancedStudentList() {
         initComponents();
-        backButton.addActionListener(e -> dispose());
-        
-    }
     
+    }
     public void addStudent(String studentID,
         String firstName, String lastName) {
 
@@ -50,9 +47,7 @@ public class advancedStudentList extends javax.swing.JFrame {
         advancedStudentTable = new javax.swing.JTable();
         boxClasses = new javax.swing.JComboBox<>();
         backButton = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        classLabel = new javax.swing.JLabel();
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Advanced Student List");
@@ -68,25 +63,27 @@ public class advancedStudentList extends javax.swing.JFrame {
         jScrollPane2.setViewportView(advancedStudentTable);
 
         boxClasses.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Modal Theory & Improvisation", "Virtuoso Technique & Speed Mechanics", "Advanced Chord Chemistry", "Solo Jazz Guitar Arrangement " }));
+        boxClasses.addActionListener(this::boxClassesActionPerformed);
 
         backButton.setText("Back to Overview");
+        backButton.addActionListener(this::backButtonActionPerformed);
 
-        jLabel2.setText("Class:");
+        classLabel.setText("Class:");
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(111, 111, 111)
+                        .addGap(12, 12, 12)
                         .addComponent(backButton)
-                        .addGap(277, 277, 277)
+                        .addGap(12, 12, 12)
                         .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 257, Short.MAX_VALUE)
-                        .addGap(238, 238, 238)
-                        .addComponent(jLabel2)
-                        .addGap(38, 38, 38)
+                        .addGap(12, 12, 12)
+                        .addComponent(classLabel)
+                        .addGap(12, 12, 12)
                         .addComponent(boxClasses, 0, 217, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
@@ -102,47 +99,28 @@ public class advancedStudentList extends javax.swing.JFrame {
                         .addComponent(backButton))
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(boxClasses, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
-                        .addComponent(jLabel2)
+                        .addComponent(classLabel)
                         .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 839, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 617, Short.MAX_VALUE)
                 .addContainerGap())
         );
-
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void boxClassesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxClassesActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_boxClassesActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new advancedStudentList().setVisible(true));
-    }
+    private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_backButtonActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable advancedStudentTable;
     private javax.swing.JButton backButton;
     private javax.swing.JComboBox<String> boxClasses;
+    private javax.swing.JLabel classLabel;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane2;
     // End of variables declaration//GEN-END:variables
 }

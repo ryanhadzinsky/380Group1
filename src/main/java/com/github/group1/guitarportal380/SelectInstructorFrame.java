@@ -1,3 +1,5 @@
+package com.github.group1.guitarportal380;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -34,12 +36,19 @@ public class SelectInstructorFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 3, 18)); // NOI18N
         jLabel1.setText("Please select your Instructor");
 
-        cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Dr. Smith", "Prof. Lee", "Ms. Garcia", " " }));
+        cmbInstructor.setBackground(new java.awt.Color(204, 0, 0));
+        cmbInstructor.setFont(new java.awt.Font("Helvetica Neue", 3, 13)); // NOI18N
+        cmbInstructor.setForeground(new java.awt.Color(255, 255, 255));
+        cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Dr. Smith", "Prof. Lee", "Ms. Garcia" }));
         cmbInstructor.addActionListener(this::cmbInstructorActionPerformed);
 
+        btnSelect.setFont(new java.awt.Font("Helvetica", 1, 13)); // NOI18N
+        btnSelect.setForeground(new java.awt.Color(153, 0, 0));
         btnSelect.setText("OK");
+        btnSelect.setToolTipText("");
         btnSelect.addActionListener(this::btnSelectActionPerformed);
 
         lblResult.setText("Instructor Details");
@@ -55,7 +64,7 @@ public class SelectInstructorFrame extends javax.swing.JFrame {
                     .addComponent(btnSelect)
                     .addComponent(lblResult)
                     .addComponent(cmbInstructor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(217, Short.MAX_VALUE))
+                .addContainerGap(313, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -63,11 +72,11 @@ public class SelectInstructorFrame extends javax.swing.JFrame {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cmbInstructor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblResult, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnSelect)
-                .addContainerGap(175, Short.MAX_VALUE))
+                .addContainerGap(288, Short.MAX_VALUE))
         );
 
         pack();
@@ -78,8 +87,12 @@ public class SelectInstructorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbInstructorActionPerformed
 
     private void btnSelectActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSelectActionPerformed
-        String instructor = (String) cmbInstructor.getSelectedItem();
-    lblResult.setText("You selected: " + instructor);// TODO add your handling code here:
+String instructor = (String) cmbInstructor.getSelectedItem();
+        lblResult.setText("You selected: " + instructor);
+
+        CartFrame cart = new CartFrame(instructor);
+        cart.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnSelectActionPerformed
 
     /**
