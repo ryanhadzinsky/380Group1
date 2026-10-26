@@ -52,10 +52,10 @@ public class LoginPage extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(0, 102, 102));
 
+        jTextArea1.setBackground(new java.awt.Color(0, 102, 102));
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
         jTextArea1.setText("-Company Name-");
-        jTextArea1.setBackground(new java.awt.Color(0, 102, 102));
         jTextArea1.setToolTipText("");
         jTextArea1.setMaximumSize(new java.awt.Dimension(147483647, 2147483647));
         jTextArea1.setName(""); // NOI18N
@@ -84,8 +84,9 @@ public class LoginPage extends javax.swing.JFrame {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 247, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42)
+                .addGap(36, 36, 36)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 78, Short.MAX_VALUE)
                     .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
