@@ -617,6 +617,27 @@ public class portalFrame extends javax.swing.JFrame {
         ));
         advancedStudentListScroll.setViewportView(advancedStudentTable);
 
+        jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel11.setText("Advanced Student List");
+
+        advancedStudentTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Student ID", "First Name", "Last Name", "Status"
+            }
+        ));
+        jScrollPane2.setViewportView(advancedStudentTable);
+
+        boxClasses1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Modal Theory & Improvisation", "Virtuoso Technique & Speed Mechanics", "Advanced Chord Chemistry", "Solo Jazz Guitar Arrangement " }));
+        boxClasses1.addActionListener(this::boxClasses1ActionPerformed);
+
+        backButton1.setText("Back to Overview");
+        backButton1.addActionListener(this::backButton1ActionPerformed);
+
+        classLabel1.setText("Class:");
+
         javax.swing.GroupLayout advancedStudentListLayout = new javax.swing.GroupLayout(advancedStudentList);
         advancedStudentList.setLayout(advancedStudentListLayout);
         advancedStudentListLayout.setHorizontalGroup(
