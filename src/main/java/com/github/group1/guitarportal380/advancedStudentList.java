@@ -113,6 +113,13 @@ public class advancedStudentList extends javax.swing.JPanel {
 
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
         // TODO add your handling code here:
+        ClassOverview overview = new ClassOverview();
+overview.setVisible(true);
+java.awt.Window window =
+   javax.swing.SwingUtilities.getWindowAncestor(this);
+if (window != null) {
+    window.dispose();
+}
     }//GEN-LAST:event_backButtonActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
