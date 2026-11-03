@@ -1549,10 +1549,10 @@
               <Group type="102" alignment="1" attributes="0">
                   <EmptySpace pref="219" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="1" attributes="0">
-                      <Component id="checkoutButton1" alignment="1" min="-2" pref="119" max="-2" attributes="0"/>
+                      <Component id="checkoutButton2" alignment="1" min="-2" pref="119" max="-2" attributes="0"/>
                       <Group type="103" alignment="1" groupAlignment="0" attributes="0">
-                          <Component id="reviewCartLabel1" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="cartScrollPanel1" alignment="0" min="-2" pref="562" max="-2" attributes="0"/>
+                          <Component id="reviewCartLabel2" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="cartScrollPanel2" alignment="0" min="-2" pref="562" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace pref="219" max="32767" attributes="0"/>
@@ -1563,18 +1563,18 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" pref="119" max="-2" attributes="0"/>
-                  <Component id="reviewCartLabel1" min="-2" pref="53" max="-2" attributes="0"/>
+                  <Component id="reviewCartLabel2" min="-2" pref="53" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Component id="cartScrollPanel1" min="-2" pref="311" max="-2" attributes="0"/>
+                  <Component id="cartScrollPanel2" min="-2" pref="311" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="checkoutButton1" min="-2" pref="53" max="-2" attributes="0"/>
+                  <Component id="checkoutButton2" min="-2" pref="53" max="-2" attributes="0"/>
                   <EmptySpace pref="378" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JButton" name="checkoutButton1">
+        <Component class="javax.swing.JButton" name="checkoutButton2">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="1c" green="1c" red="b9" type="rgb"/>
@@ -1583,10 +1583,10 @@
             <Property name="opaque" type="boolean" value="true"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkoutButton1ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkoutButton2ActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JLabel" name="reviewCartLabel1">
+        <Component class="javax.swing.JLabel" name="reviewCartLabel2">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="1c" green="1c" red="b9" type="rgb"/>
@@ -1603,7 +1603,7 @@
             <Property name="opaque" type="boolean" value="true"/>
           </Properties>
         </Component>
-        <Container class="javax.swing.JScrollPane" name="cartScrollPanel1">
+        <Container class="javax.swing.JScrollPane" name="cartScrollPanel2">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="33" green="0" red="ff" type="rgb"/>
