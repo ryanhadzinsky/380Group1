@@ -46,14 +46,16 @@ public class CartFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Review Your Cart");
 
         txtCart.setColumns(20);
         txtCart.setRows(5);
         jScrollPane1.setViewportView(txtCart);
 
+        jButton1.setBackground(new java.awt.Color(185, 28, 28));
         jButton1.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Checkout");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
