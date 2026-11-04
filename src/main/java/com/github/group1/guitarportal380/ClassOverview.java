@@ -39,66 +39,81 @@ public class ClassOverview extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Class Overview");
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel2.setText("Select a class level to view:");
 
+        beginnerButton.setBackground(new java.awt.Color(185, 28, 28));
+        beginnerButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        beginnerButton.setForeground(new java.awt.Color(255, 255, 255));
         beginnerButton.setText("Beginner");
+        beginnerButton.setOpaque(true);
         beginnerButton.addActionListener(this::beginnerButtonActionPerformed);
 
+        intermediateButton.setBackground(new java.awt.Color(185, 28, 28));
+        intermediateButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        intermediateButton.setForeground(new java.awt.Color(255, 255, 255));
         intermediateButton.setText("Intermediate");
+        intermediateButton.setOpaque(true);
         intermediateButton.addActionListener(this::intermediateButtonActionPerformed);
 
+        advancedButton.setBackground(new java.awt.Color(185, 28, 28));
+        advancedButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        advancedButton.setForeground(new java.awt.Color(255, 255, 255));
         advancedButton.setText("Advanced");
+        advancedButton.setOpaque(true);
+        advancedButton.addActionListener(this::advancedButtonActionPerformed);
 
+        logoutButton.setBackground(new java.awt.Color(185, 28, 28));
+        logoutButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        logoutButton.setForeground(new java.awt.Color(255, 255, 255));
         logoutButton.setText("Logout");
+        logoutButton.setOpaque(true);
         logoutButton.addActionListener(this::logoutButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 174, Short.MAX_VALUE)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(72, 72, 72))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(196, 196, 196)
-                        .addComponent(advancedButton))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(189, 189, 189)
+                        .addGap(161, 161, 161)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(intermediateButton)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(12, 12, 12)
-                                .addComponent(logoutButton))))
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(199, 199, 199)
+                        .addGap(193, 193, 193)
                         .addComponent(beginnerButton))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(179, 179, 179)
-                        .addComponent(jLabel1)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(181, 181, 181)
+                        .addComponent(intermediateButton))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(189, 189, 189)
+                        .addComponent(advancedButton))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(198, 198, 198)
+                        .addComponent(logoutButton)))
+                .addContainerGap(85, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(57, 57, 57)
+                .addGap(55, 55, 55)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(4, 4, 4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
-                .addGap(37, 37, 37)
+                .addGap(29, 29, 29)
                 .addComponent(beginnerButton)
-                .addGap(22, 22, 22)
+                .addGap(30, 30, 30)
                 .addComponent(intermediateButton)
                 .addGap(18, 18, 18)
                 .addComponent(advancedButton)
-                .addGap(22, 22, 22)
+                .addGap(18, 18, 18)
                 .addComponent(logoutButton)
-                .addContainerGap(73, Short.MAX_VALUE))
+                .addContainerGap(57, Short.MAX_VALUE))
         );
 
         pack();
@@ -112,11 +127,31 @@ this.dispose();// TODO add your handling code here:
 
     private void intermediateButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_intermediateButtonActionPerformed
         // TODO add your handling code here:
+         javax.swing.JFrame frame = new javax.swing.JFrame("Intermediate Student List");
+
+    frame.setContentPane(new intermediateStudentList());
+    frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+    frame.pack();
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+
+    this.dispose();
     }//GEN-LAST:event_intermediateButtonActionPerformed
 
     private void logoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_logoutButtonActionPerformed
+
+    private void advancedButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_advancedButtonActionPerformed
+        // TODO add your handling code here:
+         javax.swing.JFrame frame = new javax.swing.JFrame("Advanced Student List");
+    frame.setContentPane(new advancedStudentList());
+    frame.setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
+    frame.pack();
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_advancedButtonActionPerformed
 
     /**
      * @param args the command line arguments
