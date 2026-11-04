@@ -22,6 +22,13 @@ public class BeginnerStudentList extends javax.swing.JFrame {
      */
     public BeginnerStudentList() {
         initComponents();
+        javax.swing.table.DefaultTableCellRenderer headerRenderer = new javax.swing.table.DefaultTableCellRenderer();
+        headerRenderer.setBackground(new java.awt.Color(185,28,28));
+        headerRenderer.setForeground(java.awt.Color.WHITE);
+        headerRenderer.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        headerRenderer.setOpaque(true);
+        
+        studentTable.getTableHeader().setDefaultRenderer(headerRenderer);
     }
 
     /**
@@ -71,7 +78,11 @@ public class BeginnerStudentList extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(studentTable);
 
+        backButton.setBackground(new java.awt.Color(185, 28, 28));
+        backButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        backButton.setForeground(new java.awt.Color(255, 255, 255));
         backButton.setText("Back to Class Overview");
+        backButton.setOpaque(true);
         backButton.addActionListener(this::backButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -110,7 +121,7 @@ public class BeginnerStudentList extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(backButton)
-                .addContainerGap(154, Short.MAX_VALUE))
+                .addContainerGap(150, Short.MAX_VALUE))
         );
 
         pack();
