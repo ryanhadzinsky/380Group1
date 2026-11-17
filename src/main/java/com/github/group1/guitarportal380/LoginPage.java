@@ -16,9 +16,120 @@ public class LoginPage extends javax.swing.JFrame {
      * Creates new form NewJFrame
      */
     public LoginPage() {
-        initComponents();
+    initComponents();
+    clearCredentials();
+}
+
+    
+private portalFrame portal;
+private final javax.swing.JTextField fullNameField =
+        new javax.swing.JTextField(22);
+
+// Reuse the existing login UI inside portalFrame.
+public javax.swing.JPanel attachToPortal(portalFrame owner) {
+    this.portal = owner;
+
+    // Detach the GUI-created panel from the separate JFrame.
+    getContentPane().remove(jPanel2);
+    jPanel2.setPreferredSize(new java.awt.Dimension(490, 380));
+
+    // Show usernames normally instead of masking them.
+    jPasswordField1.setEchoChar((char) 0);
+    jPasswordField4.setEchoChar((char) 0);
+
+    // Allow Enter in the student password field to log in.
+    jPasswordField2.addActionListener(
+            e -> attemptStudentLogin());
+
+    // Add a student full-name field.
+    javax.swing.JPanel nameRow = new javax.swing.JPanel(
+            new java.awt.FlowLayout());
+    nameRow.setBackground(jPanel2.getBackground());
+    nameRow.add(new javax.swing.JLabel("Student full name:"));
+    nameRow.add(fullNameField);
+
+    // Add a separate staff login button.
+    javax.swing.JButton staffButton =
+            new javax.swing.JButton("Staff Login");
+    staffButton.addActionListener(
+            e -> attemptStaffLogin());
+
+    javax.swing.JPanel staffRow = new javax.swing.JPanel(
+            new java.awt.FlowLayout());
+    staffRow.setBackground(jPanel2.getBackground());
+    staffRow.add(staffButton);
+
+    // Assemble the login screen.
+    javax.swing.JPanel loginBox = new javax.swing.JPanel(
+            new java.awt.BorderLayout());
+    loginBox.setBackground(jPanel2.getBackground());
+    loginBox.add(nameRow, java.awt.BorderLayout.NORTH);
+    loginBox.add(jPanel2, java.awt.BorderLayout.CENTER);
+    loginBox.add(staffRow, java.awt.BorderLayout.SOUTH);
+
+    // Center the login UI inside the main window.
+    javax.swing.JPanel centered = new javax.swing.JPanel(
+            new java.awt.GridBagLayout());
+    centered.setBackground(jPanel2.getBackground());
+    centered.add(loginBox);
+
+    return centered;
+}
+
+public void clearCredentials() {
+    fullNameField.setText("");
+    jPasswordField1.setText("");
+    jPasswordField2.setText("");
+    jPasswordField3.setText("");
+    jPasswordField4.setText("");
+}
+
+private void attemptStudentLogin() {
+    if (portal == null) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Run portalFrame.java to log in.");
+        return;
     }
 
+    String name = fullNameField.getText().trim();
+    String username =
+            new String(jPasswordField1.getPassword()).trim();
+    String password =
+            new String(jPasswordField2.getPassword());
+
+    if (name.isEmpty() || username.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+                portal,
+                "Enter your full name and student username.");
+    } else if (!password.equals("student123")) {
+        javax.swing.JOptionPane.showMessageDialog(
+                portal, "Incorrect student password.");
+    } else {
+        portal.startStudentSession(name, username);
+    }
+}
+
+private void attemptStaffLogin() {
+    if (portal == null) {
+        return;
+    }
+
+    String username =
+            new String(jPasswordField4.getPassword()).trim();
+    String password =
+            new String(jPasswordField3.getPassword());
+
+    if (username.equals("staff")
+            && password.equals("staff123")) {
+        portal.startStaffSession();
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(
+                portal, "Incorrect staff username or password.");
+    }
+}
+
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -157,19 +268,12 @@ public class LoginPage extends javax.swing.JFrame {
 
     private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
         // TODO add your handling code here:
-        String username = new String(jPasswordField1.getPassword()).trim();
-        String password = new String(jPasswordField2.getPassword());
-
-        if (username.equals("student") && password.equals("student123")){
-            new NewJframe().setVisible(true); // student screen
-            this.dispose();
-        }
-        else { javax.swing.JOptionPane.showMessageDialog(this, "Incorrect Student username or password.");
-        }
+attemptStudentLogin();
     }//GEN-LAST:event_jPasswordField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        attemptStudentLogin();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jPasswordField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField4ActionPerformed
@@ -222,3 +326,4 @@ public class LoginPage extends javax.swing.JFrame {
     private javax.swing.JTextArea jTextArea4;
     // End of variables declaration//GEN-END:variables
 }
+
