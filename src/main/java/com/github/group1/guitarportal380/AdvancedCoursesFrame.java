@@ -59,8 +59,6 @@ public class AdvancedCoursesFrame extends javax.swing.JFrame {
         btnBack.addActionListener(this::btnBackActionPerformed);
 
         lblImage1.setOpaque(true);
-        lblImage1.setPreferredSize(new java.awt.Dimension(0, 0));
-        lblImage1.setSize(new java.awt.Dimension(280, 200));
 
         lblImage2.setOpaque(true);
         lblImage2.setPreferredSize(new java.awt.Dimension(280, 200));
@@ -83,7 +81,7 @@ public class AdvancedCoursesFrame extends javax.swing.JFrame {
                             .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(75, 75, 75)
                             .addComponent(lblTitle)
-                            .addGap(0, 0, Short.MAX_VALUE))
+                            .addGap(0, 158, Short.MAX_VALUE))
                         .addGroup(jPanel1Layout.createSequentialGroup()
                             .addComponent(lblImage1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGap(31, 31, 31)
@@ -99,7 +97,7 @@ public class AdvancedCoursesFrame extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnBack)
                     .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 109, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 354, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lblImage2, javax.swing.GroupLayout.DEFAULT_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(lblImage3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
