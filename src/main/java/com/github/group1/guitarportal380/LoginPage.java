@@ -109,24 +109,27 @@ private void attemptStudentLogin() {
     }
 }
 
+
 private void attemptStaffLogin() {
+
     if (portal == null) {
         return;
     }
 
     String username =
             new String(jPasswordField4.getPassword()).trim();
+
     String password =
             new String(jPasswordField3.getPassword());
 
-    if (username.equals("staff")
-            && password.equals("staff123")) {
-        portal.startStaffSession();
-    } else {
+    if (!portal.startStaffSession(username, password)) {
+
         javax.swing.JOptionPane.showMessageDialog(
-                portal, "Incorrect staff username or password.");
+                portal,
+                "Incorrect staff username or password.");
     }
 }
+
 
     
     
