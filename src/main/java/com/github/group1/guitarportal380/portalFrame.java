@@ -682,7 +682,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(passwordScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 78, Short.MAX_VALUE)
                     .addComponent(userScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 733, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 226, Short.MAX_VALUE)
                 .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -729,7 +729,7 @@ private void saveRegistration() throws java.io.IOException {
         loginPanel.setLayout(loginPanelLayout);
         loginPanelLayout.setHorizontalGroup(
             loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1507, Short.MAX_VALUE)
+            .addGap(0, 1000, Short.MAX_VALUE)
             .addGroup(loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(loginBackgroundPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(loginPanelLayout.createSequentialGroup()
@@ -1011,7 +1011,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addGroup(beginnerStudentListLayout.createSequentialGroup()
                         .addGap(237, 237, 237)
                         .addComponent(beginnerStudentListScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(814, Short.MAX_VALUE))
+                .addContainerGap(307, Short.MAX_VALUE))
         );
         beginnerStudentListLayout.setVerticalGroup(
             beginnerStudentListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1022,7 +1022,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addGroup(beginnerStudentListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(guitarTypeLabel)
                     .addComponent(guitarTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(beginnerStudentListScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(48, 48, 48)
                 .addComponent(backToClassOverview, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1225,6 +1225,7 @@ private void saveRegistration() throws java.io.IOException {
         jLabel2.setAlignmentX(0.5F);
         commonChordsPanel.add(jLabel2);
 
+        commonChordsDescription.setForeground(new java.awt.Color(255, 255, 255));
         commonChordsDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         commonChordsDescription.setText("<html> <center> Learn essential open chords,<br> smooth chord transitions, and<br> basic strumming patterns. </center> </html>");
         commonChordsDescription.setAlignmentX(0.5F);
@@ -1249,6 +1250,7 @@ private void saveRegistration() throws java.io.IOException {
         jLabel3.setAlignmentX(0.5F);
         basicTheoryPanel.add(jLabel3);
 
+        basicTheoryDescription.setForeground(new java.awt.Color(255, 255, 255));
         basicTheoryDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         basicTheoryDescription.setText("<html> <center> Understand musical notes,<br> rhythm, intervals, and the<br> fundamentals of music theory. </center> </html>");
         basicTheoryDescription.setAlignmentX(0.5F);
@@ -1302,7 +1304,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addGroup(beginnerClassSelectionLayout.createSequentialGroup()
                         .addGap(94, 94, 94)
                         .addComponent(beginnerClassContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 770, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(643, Short.MAX_VALUE))
+                .addContainerGap(478, Short.MAX_VALUE))
         );
         beginnerClassSelectionLayout.setVerticalGroup(
             beginnerClassSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1321,7 +1323,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addComponent(commonChordsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(basicTheoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(guitarBasicsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(238, Short.MAX_VALUE))
+                .addContainerGap(648, Short.MAX_VALUE))
         );
 
         getContentPane().add(beginnerClassSelection, "card8");
@@ -1345,6 +1347,7 @@ private void saveRegistration() throws java.io.IOException {
         jLabel4.setAlignmentX(0.5F);
         scalesPanel.add(jLabel4);
 
+        scalesDescription.setForeground(new java.awt.Color(255, 255, 255));
         scalesDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         scalesDescription.setText("<html> <center> Explore major, minor, and<br> pentatonic scales for soloing<br> and improvisation. </center> </html>");
         scalesDescription.setAlignmentX(0.5F);
@@ -1368,6 +1371,7 @@ private void saveRegistration() throws java.io.IOException {
         jLabel5.setAlignmentX(0.5F);
         barreChordsPanel.add(jLabel5);
 
+        barrechordsDescription.setForeground(new java.awt.Color(255, 255, 255));
         barrechordsDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         barrechordsDescription.setText("<html> <center> Develop finger strength and<br> master movable chord shapes<br> across the guitar fretboard. </center> </html>");
         barrechordsDescription.setAlignmentX(0.5F);
@@ -1392,6 +1396,7 @@ private void saveRegistration() throws java.io.IOException {
         jLabel6.setAlignmentX(0.5F);
         intermediateTheoryPanel.add(jLabel6);
 
+        intermediateTheoryDescription.setForeground(new java.awt.Color(255, 255, 255));
         intermediateTheoryDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         intermediateTheoryDescription.setText("<html>\n<center>\nExplore chord progressions,<br>\nkey signatures, and the<br>\nprinciples of harmonization.\n</center>\n</html>");
         intermediateTheoryDescription.setAlignmentX(0.5F);
@@ -1488,6 +1493,8 @@ private void saveRegistration() throws java.io.IOException {
         jLabel7.setAlignmentX(0.5F);
         compositionPanel.add(jLabel7);
 
+        compositionDescription.setBackground(new java.awt.Color(255, 255, 255));
+        compositionDescription.setForeground(new java.awt.Color(255, 255, 255));
         compositionDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         compositionDescription.setText("<html> <center> Develop original musical pieces<br> using melody, harmony, and<br> effective song structure. </center> </html>");
         compositionDescription.setAlignmentX(0.5F);
@@ -1511,6 +1518,7 @@ private void saveRegistration() throws java.io.IOException {
         jLabel8.setAlignmentX(0.5F);
         fingerstyleTechniques.add(jLabel8);
 
+        fingerstyleDescription.setForeground(new java.awt.Color(255, 255, 255));
         fingerstyleDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         fingerstyleDescription.setText("<html> <center> Master independent fingerpicking,<br> complex picking patterns, and<br> advanced fingerstyle arrangements. </center> </html>");
         fingerstyleDescription.setAlignmentX(0.5F);
@@ -1534,6 +1542,7 @@ private void saveRegistration() throws java.io.IOException {
         jLabel9.setAlignmentX(0.5F);
         advancedTheoryPanel.add(jLabel9);
 
+        advancedtheoryDescription.setForeground(new java.awt.Color(255, 255, 255));
         advancedtheoryDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         advancedtheoryDescription.setText("<html> <center> Explore musical modes,<br> extended chords, and complex<br> harmonic structures. </center> </html>");
         advancedtheoryDescription.setAlignmentX(0.5F);

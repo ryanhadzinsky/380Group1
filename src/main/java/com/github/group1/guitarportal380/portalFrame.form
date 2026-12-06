@@ -1127,7 +1127,7 @@
                           <Component id="beginnerClassContainer" min="-2" pref="770" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <EmptySpace pref="643" max="32767" attributes="0"/>
+                  <EmptySpace pref="478" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -1152,7 +1152,7 @@
                       <Component id="basicTheoryLabel" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
                       <Component id="guitarBasicsLabel" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="238" max="32767" attributes="0"/>
+                  <EmptySpace pref="648" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -1262,6 +1262,9 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="commonChordsDescription">
                   <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;center&gt; Learn essential open chords,&lt;br&gt; smooth chord transitions, and&lt;br&gt; basic strumming patterns. &lt;/center&gt; &lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
@@ -1312,6 +1315,9 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="basicTheoryDescription">
                   <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;center&gt; Understand musical notes,&lt;br&gt; rhythm, intervals, and the&lt;br&gt; fundamentals of music theory. &lt;/center&gt; &lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
@@ -1499,6 +1505,9 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="scalesDescription">
                   <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;center&gt; Explore major, minor, and&lt;br&gt; pentatonic scales for soloing&lt;br&gt; and improvisation. &lt;/center&gt; &lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
@@ -1548,6 +1557,9 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="barrechordsDescription">
                   <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;center&gt; Develop finger strength and&lt;br&gt; master movable chord shapes&lt;br&gt; across the guitar fretboard. &lt;/center&gt; &lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
@@ -1598,6 +1610,9 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="intermediateTheoryDescription">
                   <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt;&#xa;&lt;center&gt;&#xa;Explore chord progressions,&lt;br&gt;&#xa;key signatures, and the&lt;br&gt;&#xa;principles of harmonization.&#xa;&lt;/center&gt;&#xa;&lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
@@ -1785,6 +1800,12 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="compositionDescription">
                   <Properties>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;center&gt; Develop original musical pieces&lt;br&gt; using melody, harmony, and&lt;br&gt; effective song structure. &lt;/center&gt; &lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
@@ -1834,6 +1855,9 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="fingerstyleDescription">
                   <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;center&gt; Master independent fingerpicking,&lt;br&gt; complex picking patterns, and&lt;br&gt; advanced fingerstyle arrangements. &lt;/center&gt; &lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
@@ -1883,6 +1907,9 @@
                 </Component>
                 <Component class="javax.swing.JLabel" name="advancedtheoryDescription">
                   <Properties>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
+                    </Property>
                     <Property name="horizontalAlignment" type="int" value="0"/>
                     <Property name="text" type="java.lang.String" value="&lt;html&gt; &lt;center&gt; Explore musical modes,&lt;br&gt; extended chords, and complex&lt;br&gt; harmonic structures. &lt;/center&gt; &lt;/html&gt;"/>
                     <Property name="alignmentX" type="float" value="0.5"/>
