@@ -497,6 +497,7 @@ private void saveRegistration() throws java.io.IOException {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         loginPanel = new javax.swing.JPanel();
         loginBackgroundPanel = new javax.swing.JPanel();
@@ -518,18 +519,25 @@ private void saveRegistration() throws java.io.IOException {
         advancedButton = new javax.swing.JButton();
         logoutButton = new javax.swing.JButton();
         studentLevelSelect = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTextArea2 = new javax.swing.JTextArea();
-        jScrollPane4 = new javax.swing.JScrollPane();
-        jTextArea4 = new javax.swing.JTextArea();
-        jScrollPane6 = new javax.swing.JScrollPane();
-        jTextArea6 = new javax.swing.JTextArea();
-        jPanel4 = new javax.swing.JPanel();
-        jToggleButton3 = new javax.swing.JToggleButton();
-        jPanel5 = new javax.swing.JPanel();
-        jToggleButton2 = new javax.swing.JToggleButton();
+        jLabel10 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         Beginner = new javax.swing.JToggleButton();
+        beginnerIcon = new javax.swing.JLabel();
+        years = new javax.swing.JLabel();
+        beginnerDescription = new javax.swing.JLabel();
+        beginnerLevelIcon = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jToggleButton3 = new javax.swing.JToggleButton();
+        expertIcon = new javax.swing.JLabel();
+        expertDescription = new javax.swing.JLabel();
+        years2 = new javax.swing.JLabel();
+        expertLevelIcon = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        jToggleButton2 = new javax.swing.JToggleButton();
+        intermediateIcon = new javax.swing.JLabel();
+        intermediateDescription = new javax.swing.JLabel();
+        years1 = new javax.swing.JLabel();
+        intermediateLevelIcon = new javax.swing.JLabel();
         beginnerStudentList = new javax.swing.JPanel();
         begnnerStudentListLabel = new javax.swing.JLabel();
         guitarTypeLabel = new javax.swing.JLabel();
@@ -827,89 +835,210 @@ private void saveRegistration() throws java.io.IOException {
 
         studentLevelSelect.setBackground(new java.awt.Color(255, 255, 255));
 
-        jScrollPane2.setBackground(new java.awt.Color(51, 0, 51));
-        jScrollPane2.setForeground(new java.awt.Color(51, 0, 51));
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(185, 28, 28));
+        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel10.setText("SELECT YOUR LEVEL");
 
-        jTextArea2.setBackground(new java.awt.Color(185, 28, 28));
-        jTextArea2.setColumns(20);
-        jTextArea2.setForeground(new java.awt.Color(255, 255, 255));
-        jTextArea2.setRows(5);
-        jTextArea2.setText("\n\t                  -______\n\tBeginner :  -______\n\t                  -______");
-        jScrollPane2.setViewportView(jTextArea2);
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(185, 28, 28), 2));
+        jPanel1.setEnabled(false);
+        jPanel1.setMaximumSize(new java.awt.Dimension(300, 400));
+        jPanel1.setMinimumSize(new java.awt.Dimension(300, 400));
+        jPanel1.setPreferredSize(new java.awt.Dimension(300, 400));
 
-        jScrollPane4.setBackground(new java.awt.Color(51, 0, 51));
-        jScrollPane4.setForeground(new java.awt.Color(51, 0, 51));
+        Beginner.setBackground(new java.awt.Color(185, 28, 28));
+        Beginner.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Beginner.setForeground(new java.awt.Color(255, 255, 255));
+        Beginner.setText("Select Beginner");
 
-        jTextArea4.setBackground(new java.awt.Color(185, 28, 28));
-        jTextArea4.setColumns(20);
-        jTextArea4.setForeground(new java.awt.Color(255, 255, 255));
-        jTextArea4.setRows(5);
-        jTextArea4.setText("\n                                             -_____\n                      Intermediate : -_____\n                                             -_____");
-        jScrollPane4.setViewportView(jTextArea4);
+        beginnerIcon.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        beginnerIcon.setForeground(new java.awt.Color(185, 28, 28));
+        beginnerIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        beginnerIcon.setText("BEGINNER");
 
-        jScrollPane6.setForeground(new java.awt.Color(51, 0, 51));
+        years.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        years.setForeground(new java.awt.Color(185, 28, 28));
+        years.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        years.setText("0-1 Year of Experience");
 
-        jTextArea6.setBackground(new java.awt.Color(185, 28, 28));
-        jTextArea6.setColumns(20);
-        jTextArea6.setForeground(new java.awt.Color(255, 255, 255));
-        jTextArea6.setRows(5);
-        jTextArea6.setText("\n\t            -_____\n\tExpert: - _____\n\t            -_____");
-        jScrollPane6.setViewportView(jTextArea6);
+        beginnerDescription.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        beginnerDescription.setForeground(new java.awt.Color(51, 51, 51));
+        beginnerDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        beginnerDescription.setText("<html><center>Learn basic chords, strumming techniques,<br>guitar fundamentals and basic music theory.</center></html>");
 
-        jPanel4.setBackground(new java.awt.Color(185, 28, 28));
-
-        jToggleButton3.setText("Expert:");
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jToggleButton3, javax.swing.GroupLayout.DEFAULT_SIZE, 101, Short.MAX_VALUE)
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jToggleButton3)
-                .addGap(36, 36, 36))
-        );
-
-        jPanel5.setBackground(new java.awt.Color(185, 28, 28));
-
-        jToggleButton2.setText("Intermediate:");
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jToggleButton2))
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                .addContainerGap(40, Short.MAX_VALUE)
-                .addComponent(jToggleButton2)
-                .addGap(37, 37, 37))
-        );
-
-        jPanel1.setBackground(new java.awt.Color(185, 28, 28));
-
-        Beginner.setText("Beginner:");
+        beginnerLevelIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/beginnerLevel.jpg"))); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Beginner, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(Beginner, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(beginnerLevelIcon))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(78, 78, 78)
+                        .addComponent(beginnerIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(43, 43, 43)
+                        .addComponent(years))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(beginnerDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(10, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(40, Short.MAX_VALUE)
+                .addComponent(beginnerIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(beginnerLevelIcon)
+                .addGap(18, 18, 18)
+                .addComponent(beginnerDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(32, 32, 32)
+                .addComponent(years)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
                 .addComponent(Beginner)
                 .addGap(37, 37, 37))
+        );
+
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(185, 28, 28), 2));
+        jPanel4.setMaximumSize(new java.awt.Dimension(300, 400));
+        jPanel4.setMinimumSize(new java.awt.Dimension(300, 400));
+        jPanel4.setPreferredSize(new java.awt.Dimension(300, 400));
+
+        jToggleButton3.setBackground(new java.awt.Color(185, 28, 28));
+        jToggleButton3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jToggleButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jToggleButton3.setText("Expert:");
+
+        expertIcon.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        expertIcon.setForeground(new java.awt.Color(185, 28, 28));
+        expertIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        expertIcon.setText("Expert");
+
+        expertDescription.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        expertDescription.setForeground(new java.awt.Color(51, 51, 51));
+        expertDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        expertDescription.setText("<html><center>Master complex guitar techniques,<br>improvisation, soloing and advanced theory.</center></html>");
+
+        years2.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        years2.setForeground(new java.awt.Color(185, 28, 28));
+        years2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        years2.setText("4+ Years of Experience");
+
+        expertLevelIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/advancedLevel.png"))); // NOI18N
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(expertDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(77, 77, 77))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jToggleButton3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(expertLevelIcon, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(45, 45, 45)
+                        .addComponent(years2))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(expertIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addComponent(expertIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21)
+                .addComponent(expertLevelIcon)
+                .addGap(18, 18, 18)
+                .addComponent(expertDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(39, 39, 39)
+                .addComponent(years2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
+                .addComponent(jToggleButton3)
+                .addGap(38, 38, 38))
+        );
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(185, 28, 28), 2));
+        jPanel5.setMaximumSize(new java.awt.Dimension(300, 400));
+        jPanel5.setMinimumSize(new java.awt.Dimension(300, 400));
+        jPanel5.setPreferredSize(new java.awt.Dimension(300, 400));
+
+        jToggleButton2.setBackground(new java.awt.Color(185, 28, 28));
+        jToggleButton2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jToggleButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jToggleButton2.setText("Select Intermediate");
+
+        intermediateIcon.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        intermediateIcon.setForeground(new java.awt.Color(185, 28, 28));
+        intermediateIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        intermediateIcon.setText("INTERMEDIATE");
+
+        intermediateDescription.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        intermediateDescription.setForeground(new java.awt.Color(51, 51, 51));
+        intermediateDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        intermediateDescription.setText("<html><center>Develop chord progressions, scales,<br>fingerpicking and lead guitar techniques.</center></html>");
+
+        years1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        years1.setForeground(new java.awt.Color(185, 28, 28));
+        years1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        years1.setText("1-3 Years of Experience");
+
+        intermediateLevelIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/intermediateLevel.jpg"))); // NOI18N
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jToggleButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(intermediateLevelIcon, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(intermediateDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel5Layout.createSequentialGroup()
+                        .addGap(53, 53, 53)
+                        .addComponent(years1)))
+                .addGap(0, 10, Short.MAX_VALUE))
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(intermediateIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addComponent(intermediateIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(intermediateLevelIcon)
+                .addGap(18, 18, 18)
+                .addComponent(intermediateDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(39, 39, 39)
+                .addComponent(years1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                .addComponent(jToggleButton2)
+                .addGap(33, 33, 33))
         );
 
         javax.swing.GroupLayout studentLevelSelectLayout = new javax.swing.GroupLayout(studentLevelSelect);
@@ -917,39 +1046,29 @@ private void saveRegistration() throws java.io.IOException {
         studentLevelSelectLayout.setHorizontalGroup(
             studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, studentLevelSelectLayout.createSequentialGroup()
-                .addContainerGap(774, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, studentLevelSelectLayout.createSequentialGroup()
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGroup(studentLevelSelectLayout.createSequentialGroup()
-                            .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(jLabel10)
                     .addGroup(studentLevelSelectLayout.createSequentialGroup()
-                        .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(386, 386, 386))
+                .addGap(54, 54, 54))
         );
         studentLevelSelectLayout.setVerticalGroup(
             studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, studentLevelSelectLayout.createSequentialGroup()
-                .addGap(58, 58, 58)
-                .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane2))
-                .addGap(96, 96, 96)
-                .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane4))
-                .addGap(122, 122, 122)
-                .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane6, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(348, Short.MAX_VALUE))
+            .addGroup(studentLevelSelectLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(jLabel10)
+                .addGap(45, 45, 45)
+                .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(82, Short.MAX_VALUE))
         );
 
         getContentPane().add(studentLevelSelect, "card7");
@@ -2062,6 +2181,9 @@ if (persistRegistration()) {
     private javax.swing.JButton beginnerButton;
     private javax.swing.JPanel beginnerClassContainer;
     private javax.swing.JPanel beginnerClassSelection;
+    private javax.swing.JLabel beginnerDescription;
+    private javax.swing.JLabel beginnerIcon;
+    private javax.swing.JLabel beginnerLevelIcon;
     private javax.swing.JPanel beginnerStudentList;
     private javax.swing.JScrollPane beginnerStudentListScrollPane;
     private javax.swing.JLabel begnnerStudentListLabel;
@@ -2092,6 +2214,9 @@ if (persistRegistration()) {
     private javax.swing.JTextField cvvTextField;
     private javax.swing.JLabel emailLabel;
     private javax.swing.JTextField emailTextField;
+    private javax.swing.JLabel expertDescription;
+    private javax.swing.JLabel expertIcon;
+    private javax.swing.JLabel expertLevelIcon;
     private javax.swing.JLabel fNameLabel;
     private javax.swing.JTextField fNameTextField;
     private javax.swing.JLabel fingerstyle;
@@ -2111,6 +2236,9 @@ if (persistRegistration()) {
     private javax.swing.JLabel intermediateClassLabel;
     private javax.swing.JPanel intermediateClassSelection;
     private javax.swing.JLabel intermediateCoursePanel;
+    private javax.swing.JLabel intermediateDescription;
+    private javax.swing.JLabel intermediateIcon;
+    private javax.swing.JLabel intermediateLevelIcon;
     private javax.swing.JPanel intermediateStudentList;
     private javax.swing.JLabel intermediateStudentListLabel;
     private javax.swing.JScrollPane intermediateStudentListScroll;
@@ -2121,6 +2249,7 @@ if (persistRegistration()) {
     private javax.swing.JPanel intermediateTheoryPanel;
     private javax.swing.JLabel introCoursePanel;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -2132,15 +2261,9 @@ if (persistRegistration()) {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JScrollPane jScrollPane6;
     private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JTextArea jTextArea2;
     private javax.swing.JTextArea jTextArea3;
-    private javax.swing.JTextArea jTextArea4;
     private javax.swing.JTextArea jTextArea5;
-    private javax.swing.JTextArea jTextArea6;
     private javax.swing.JToggleButton jToggleButton2;
     private javax.swing.JToggleButton jToggleButton3;
     private javax.swing.JLabel lNameLabel;
@@ -2164,6 +2287,9 @@ if (persistRegistration()) {
     private javax.swing.JTable studentTable;
     private javax.swing.JPasswordField userField;
     private javax.swing.JScrollPane userScroll;
+    private javax.swing.JLabel years;
+    private javax.swing.JLabel years1;
+    private javax.swing.JLabel years2;
     private javax.swing.JLabel zipCodeLabel;
     private javax.swing.JTextField zipCodeTextField;
     // End of variables declaration//GEN-END:variables
