@@ -90,6 +90,82 @@ jToggleButton3.addActionListener(
     
         
         //Panel event listener
+    
+ private void loadClassStudents(
+        javax.swing.JTable table,
+        String level,
+        javax.swing.JComboBox<String> dropdown) {
+
+    javax.swing.table.DefaultTableModel model =
+            new javax.swing.table.DefaultTableModel(
+                    new String[] {
+                        "Student Name", "Username", "Class", "Instructor"
+                    }, 0) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    table.setModel(model);
+
+    Object selected = dropdown.getSelectedItem();
+
+    if (selected == null || selected.toString().trim().isEmpty()) {
+        return;
+    }
+
+    String className = selected.toString().trim();
+
+    try (java.io.InputStream input =
+                 java.nio.file.Files.newInputStream(EXCEL_PATH);
+         org.apache.poi.ss.usermodel.Workbook workbook =
+                 org.apache.poi.ss.usermodel.WorkbookFactory.create(input)) {
+
+        org.apache.poi.ss.usermodel.Sheet sheet =
+                workbook.getSheet("Registrations");
+
+        if (sheet == null) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Registrations worksheet was not found.");
+            return;
+        }
+
+        org.apache.poi.ss.usermodel.DataFormatter formatter =
+                new org.apache.poi.ss.usermodel.DataFormatter();
+
+        // Skip the header row.
+        for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+            org.apache.poi.ss.usermodel.Row row = sheet.getRow(i);
+
+            if (row == null) {
+                continue;
+            }
+
+            String savedLevel =
+                    formatter.formatCellValue(row.getCell(3)).trim();
+            String savedClass =
+                    formatter.formatCellValue(row.getCell(4)).trim();
+
+            if (level.equalsIgnoreCase(savedLevel)
+                    && className.equalsIgnoreCase(savedClass)) {
+
+                model.addRow(new Object[] {
+                    formatter.formatCellValue(row.getCell(1)),
+                    formatter.formatCellValue(row.getCell(2)),
+                    savedClass,
+                    formatter.formatCellValue(row.getCell(5))
+                });
+            }
+        }
+
+    } catch (Exception ex) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Could not load students:\n" + ex.getMessage());
+    }
+}
+    
         
 private void showCard(String card) {
     ((java.awt.CardLayout) getContentPane().getLayout())
@@ -458,8 +534,17 @@ private void saveRegistration() throws java.io.IOException {
         introCoursePanel = new javax.swing.JLabel();
         beginnerClassContainer = new javax.swing.JPanel();
         guitarBasicsPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        guitarBasicsDescription = new javax.swing.JLabel();
+        guitarBasicsPrice = new javax.swing.JLabel();
         commonChordsPanel = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        commonChordsDescription = new javax.swing.JLabel();
+        commonChordsPrice = new javax.swing.JLabel();
         basicTheoryPanel = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        basicTheoryDescription = new javax.swing.JLabel();
+        basicTheoryPrice = new javax.swing.JLabel();
         commonChordsLabel = new javax.swing.JLabel();
         guitarBasicsLabel = new javax.swing.JLabel();
         basicTheoryLabel = new javax.swing.JLabel();
@@ -468,8 +553,17 @@ private void saveRegistration() throws java.io.IOException {
         intermediateCoursePanel = new javax.swing.JLabel();
         IntermediateClassContainer = new javax.swing.JPanel();
         scalesPanel = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        scalesDescription = new javax.swing.JLabel();
+        scalesPrices = new javax.swing.JLabel();
         barreChordsPanel = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        barrechordsDescription = new javax.swing.JLabel();
+        barrechordsPrice = new javax.swing.JLabel();
         intermediateTheoryPanel = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        intermediateTheoryDescription = new javax.swing.JLabel();
+        intermediateTheoryDescriptionPrice = new javax.swing.JLabel();
         barreChordsLabel = new javax.swing.JLabel();
         scalesLabel = new javax.swing.JLabel();
         intermediateTheoryLabel = new javax.swing.JLabel();
@@ -478,8 +572,17 @@ private void saveRegistration() throws java.io.IOException {
         advancedCoursePanel = new javax.swing.JLabel();
         advancedClassContainer = new javax.swing.JPanel();
         compositionPanel = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        compositionDescription = new javax.swing.JLabel();
+        compositionPrice = new javax.swing.JLabel();
         fingerstyleTechniques = new javax.swing.JPanel();
+        jLabel8 = new javax.swing.JLabel();
+        fingerstyleDescription = new javax.swing.JLabel();
+        fingerstylePrice = new javax.swing.JLabel();
         advancedTheoryPanel = new javax.swing.JPanel();
+        jLabel9 = new javax.swing.JLabel();
+        advancedtheoryDescription = new javax.swing.JLabel();
+        advancedtheoryPrice = new javax.swing.JLabel();
         fingerstyle = new javax.swing.JLabel();
         composition = new javax.swing.JLabel();
         advancedTheory = new javax.swing.JLabel();
@@ -512,7 +615,6 @@ private void saveRegistration() throws java.io.IOException {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
-        setPreferredSize(new java.awt.Dimension(1000, 700));
         setSize(new java.awt.Dimension(1000, 700));
         getContentPane().setLayout(new java.awt.CardLayout());
 
@@ -559,7 +661,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(passwordScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 78, Short.MAX_VALUE)
                     .addComponent(userScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 254, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 568, Short.MAX_VALUE)
                 .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -606,7 +708,7 @@ private void saveRegistration() throws java.io.IOException {
         loginPanel.setLayout(loginPanelLayout);
         loginPanelLayout.setHorizontalGroup(
             loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+            .addGap(0, 1342, Short.MAX_VALUE)
             .addGroup(loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(loginBackgroundPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(loginPanelLayout.createSequentialGroup()
@@ -615,7 +717,7 @@ private void saveRegistration() throws java.io.IOException {
         );
         loginPanelLayout.setVerticalGroup(
             loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 925, Short.MAX_VALUE)
+            .addGap(0, 1342, Short.MAX_VALUE)
             .addGroup(loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(loginPanelLayout.createSequentialGroup()
                     .addComponent(loginBackgroundPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -647,6 +749,7 @@ private void saveRegistration() throws java.io.IOException {
         advancedButton.setBackground(new java.awt.Color(185, 28, 28));
         advancedButton.setForeground(new java.awt.Color(255, 255, 255));
         advancedButton.setText("Advanced");
+        advancedButton.addActionListener(this::advancedButtonActionPerformed);
 
         logoutButton.setBackground(new java.awt.Color(185, 28, 28));
         logoutButton.setForeground(new java.awt.Color(255, 255, 255));
@@ -658,7 +761,7 @@ private void saveRegistration() throws java.io.IOException {
         staffClassOverviewLayout.setHorizontalGroup(
             staffClassOverviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffClassOverviewLayout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+                .addGap(0, 1019, Short.MAX_VALUE)
                 .addComponent(selectClassToViewLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(72, 72, 72))
             .addGroup(staffClassOverviewLayout.createSequentialGroup()
@@ -696,7 +799,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addComponent(advancedButton)
                 .addGap(22, 22, 22)
                 .addComponent(logoutButton)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(1008, Short.MAX_VALUE))
         );
 
         getContentPane().add(staffClassOverview, "card3");
@@ -793,7 +896,7 @@ private void saveRegistration() throws java.io.IOException {
         studentLevelSelectLayout.setHorizontalGroup(
             studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, studentLevelSelectLayout.createSequentialGroup()
-                .addContainerGap(297, Short.MAX_VALUE)
+                .addContainerGap(609, Short.MAX_VALUE)
                 .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, studentLevelSelectLayout.createSequentialGroup()
@@ -825,7 +928,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane6, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(349, Short.MAX_VALUE))
+                .addContainerGap(758, Short.MAX_VALUE))
         );
 
         getContentPane().add(studentLevelSelect, "card7");
@@ -838,7 +941,8 @@ private void saveRegistration() throws java.io.IOException {
 
         guitarTypeLabel.setText("Guitar Type:");
 
-        guitarTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Acoustic Guitar", "Electric Guitar", "Classical Guitar", " " }));
+        guitarTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Guitar Basics", "Common Chords", "Basic Theory", " " }));
+        guitarTypeComboBox.addActionListener(this::guitarTypeComboBoxActionPerformed);
 
         studentTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -864,6 +968,7 @@ private void saveRegistration() throws java.io.IOException {
         backToClassOverview.setBackground(new java.awt.Color(185, 28, 28));
         backToClassOverview.setForeground(new java.awt.Color(255, 255, 255));
         backToClassOverview.setText("Back to Class Overview");
+        backToClassOverview.addActionListener(this::backToClassOverviewActionPerformed);
 
         javax.swing.GroupLayout beginnerStudentListLayout = new javax.swing.GroupLayout(beginnerStudentList);
         beginnerStudentList.setLayout(beginnerStudentListLayout);
@@ -885,7 +990,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addGroup(beginnerStudentListLayout.createSequentialGroup()
                         .addGap(237, 237, 237)
                         .addComponent(beginnerStudentListScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(335, Short.MAX_VALUE))
+                .addContainerGap(649, Short.MAX_VALUE))
         );
         beginnerStudentListLayout.setVerticalGroup(
             beginnerStudentListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -896,7 +1001,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addGroup(beginnerStudentListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(guitarTypeLabel)
                     .addComponent(guitarTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 469, Short.MAX_VALUE)
                 .addComponent(beginnerStudentListScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(48, 48, 48)
                 .addComponent(backToClassOverview, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -920,7 +1025,7 @@ private void saveRegistration() throws java.io.IOException {
         ));
         intermediateStudentListScroll.setViewportView(intermediateStudentTable);
 
-        boxClasses.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Lead Techniques", "Ear Training", "Major And Minor Scales", "Rhythm, Groove & Time Signatures", " ", " ", " " }));
+        boxClasses.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Scales", "Barre Chords", "Intermediate Theory", " ", " " }));
         boxClasses.addActionListener(this::boxClassesActionPerformed);
 
         intermediateClassLabel.setText("Class:");
@@ -936,11 +1041,11 @@ private void saveRegistration() throws java.io.IOException {
                 .addGap(97, 97, 97)
                 .addComponent(backToClassOverview1)
                 .addGap(116, 116, 116)
-                .addComponent(intermediateStudentListLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 438, Short.MAX_VALUE)
+                .addComponent(intermediateStudentListLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 595, Short.MAX_VALUE)
                 .addGap(73, 73, 73)
                 .addComponent(intermediateClassLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(boxClasses, 0, 108, Short.MAX_VALUE)
+                .addComponent(boxClasses, 0, 265, Short.MAX_VALUE)
                 .addGap(20, 20, 20))
             .addComponent(intermediateStudentListScroll)
         );
@@ -953,16 +1058,18 @@ private void saveRegistration() throws java.io.IOException {
                     .addComponent(intermediateStudentListLabel)
                     .addComponent(backToClassOverview1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(intermediateStudentListScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 883, Short.MAX_VALUE))
+                .addComponent(intermediateStudentListScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 1300, Short.MAX_VALUE))
         );
 
         getContentPane().add(intermediateStudentList, "card5");
 
         advancedStudentList.setBackground(new java.awt.Color(255, 255, 255));
 
-        boxClasses1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Modal Theory & Improvisation", "Virtuoso Technique & Speed Mechanics", "Advanced Chord Chemistry", "Solo Jazz Guitar Arrangement " }));
+        boxClasses1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Composition", "Fingerstyle Techniques", "Advanced Theory" }));
+        boxClasses1.addActionListener(this::boxClasses1ActionPerformed);
 
         backToClassOverview2.setText("Back to Overview");
+        backToClassOverview2.addActionListener(this::backToClassOverview2ActionPerformed);
 
         advancedClassLabel.setText("Class:");
 
@@ -992,8 +1099,8 @@ private void saveRegistration() throws java.io.IOException {
                         .addComponent(advancedStudentListLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(238, 238, 238)
                         .addComponent(advancedClassLabel)
-                        .addGap(38, 38, 38)
-                        .addComponent(boxClasses1, 0, 86, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(boxClasses1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(advancedStudentListLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(advancedStudentListScroll)))
@@ -1018,58 +1125,84 @@ private void saveRegistration() throws java.io.IOException {
         getContentPane().add(advancedStudentList, "card6");
 
         beginnerClassSelection.setBackground(new java.awt.Color(255, 255, 255));
+        beginnerClassSelection.setPreferredSize(new java.awt.Dimension(1342, 1342));
 
         introCoursePanel.setFont(new java.awt.Font("Berlin Sans FB", 1, 36)); // NOI18N
         introCoursePanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         introCoursePanel.setText("<html><center>Introductory <br>Courses</center></html>");
 
+        beginnerClassContainer.setPreferredSize(new java.awt.Dimension(760, 300));
         beginnerClassContainer.setLayout(new java.awt.GridLayout(1, 3, 30, 0));
 
         guitarBasicsPanel.setBackground(new java.awt.Color(0, 0, 0));
         guitarBasicsPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 0, 0), 2, true));
+        guitarBasicsPanel.setLayout(new javax.swing.BoxLayout(guitarBasicsPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout guitarBasicsPanelLayout = new javax.swing.GroupLayout(guitarBasicsPanel);
-        guitarBasicsPanel.setLayout(guitarBasicsPanelLayout);
-        guitarBasicsPanelLayout.setHorizontalGroup(
-            guitarBasicsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        guitarBasicsPanelLayout.setVerticalGroup(
-            guitarBasicsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/istockphoto-596345112-612x612.jpg"))); // NOI18N
+        jLabel1.setAlignmentX(0.5F);
+        guitarBasicsPanel.add(jLabel1);
+
+        guitarBasicsDescription.setForeground(new java.awt.Color(255, 255, 255));
+        guitarBasicsDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        guitarBasicsDescription.setText("<html> <center> Learn proper guitar positioning,<br> tuning, picking, and fundamental<br> playing techniques. </center> </html>");
+        guitarBasicsDescription.setAlignmentX(0.5F);
+        guitarBasicsPanel.add(guitarBasicsDescription);
+
+        guitarBasicsPrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        guitarBasicsPrice.setForeground(new java.awt.Color(255, 51, 51));
+        guitarBasicsPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        guitarBasicsPrice.setText("$49.99");
+        guitarBasicsPrice.setAlignmentX(0.5F);
+        guitarBasicsPanel.add(guitarBasicsPrice);
 
         beginnerClassContainer.add(guitarBasicsPanel);
 
         commonChordsPanel.setBackground(new java.awt.Color(0, 0, 0));
         commonChordsPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 0, 0), 2));
+        commonChordsPanel.setLayout(new javax.swing.BoxLayout(commonChordsPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout commonChordsPanelLayout = new javax.swing.GroupLayout(commonChordsPanel);
-        commonChordsPanel.setLayout(commonChordsPanelLayout);
-        commonChordsPanelLayout.setHorizontalGroup(
-            commonChordsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        commonChordsPanelLayout.setVerticalGroup(
-            commonChordsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/images.jpg"))); // NOI18N
+        jLabel2.setText("jLabel2");
+        jLabel2.setAlignmentX(0.5F);
+        commonChordsPanel.add(jLabel2);
+
+        commonChordsDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        commonChordsDescription.setText("<html> <center> Learn essential open chords,<br> smooth chord transitions, and<br> basic strumming patterns. </center> </html>");
+        commonChordsDescription.setAlignmentX(0.5F);
+        commonChordsPanel.add(commonChordsDescription);
+
+        commonChordsPrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        commonChordsPrice.setForeground(new java.awt.Color(255, 51, 51));
+        commonChordsPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        commonChordsPrice.setText("$59.99");
+        commonChordsPrice.setAlignmentX(0.5F);
+        commonChordsPanel.add(commonChordsPrice);
 
         beginnerClassContainer.add(commonChordsPanel);
 
         basicTheoryPanel.setBackground(new java.awt.Color(0, 0, 0));
         basicTheoryPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 0, 0), 2, true));
+        basicTheoryPanel.setLayout(new javax.swing.BoxLayout(basicTheoryPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout basicTheoryPanelLayout = new javax.swing.GroupLayout(basicTheoryPanel);
-        basicTheoryPanel.setLayout(basicTheoryPanelLayout);
-        basicTheoryPanelLayout.setHorizontalGroup(
-            basicTheoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        basicTheoryPanelLayout.setVerticalGroup(
-            basicTheoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Screenshot-2024-11-03-at-4.40.44 PM.jpg"))); // NOI18N
+        jLabel3.setText("jLabel3");
+        jLabel3.setAlignmentX(0.5F);
+        basicTheoryPanel.add(jLabel3);
+
+        basicTheoryDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        basicTheoryDescription.setText("<html> <center> Understand musical notes,<br> rhythm, intervals, and the<br> fundamentals of music theory. </center> </html>");
+        basicTheoryDescription.setAlignmentX(0.5F);
+        basicTheoryPanel.add(basicTheoryDescription);
+
+        basicTheoryPrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        basicTheoryPrice.setForeground(new java.awt.Color(255, 51, 51));
+        basicTheoryPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        basicTheoryPrice.setText("$59.99");
+        basicTheoryPrice.setAlignmentX(0.5F);
+        basicTheoryPanel.add(basicTheoryPrice);
 
         beginnerClassContainer.add(basicTheoryPanel);
 
@@ -1112,7 +1245,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addGroup(beginnerClassSelectionLayout.createSequentialGroup()
                         .addGap(94, 94, 94)
                         .addComponent(beginnerClassContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 770, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(160, Short.MAX_VALUE))
+                .addContainerGap(478, Short.MAX_VALUE))
         );
         beginnerClassSelectionLayout.setVerticalGroup(
             beginnerClassSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1131,7 +1264,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addComponent(commonChordsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(basicTheoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(guitarBasicsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(387, Short.MAX_VALUE))
+                .addContainerGap(648, Short.MAX_VALUE))
         );
 
         getContentPane().add(beginnerClassSelection, "card8");
@@ -1142,53 +1275,77 @@ private void saveRegistration() throws java.io.IOException {
         intermediateCoursePanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         intermediateCoursePanel.setText("<html><center>Intermediate <br>Courses</center></html>");
 
+        IntermediateClassContainer.setPreferredSize(new java.awt.Dimension(760, 300));
         IntermediateClassContainer.setLayout(new java.awt.GridLayout(1, 3, 30, 0));
 
         scalesPanel.setBackground(new java.awt.Color(0, 0, 0));
         scalesPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 0, 0), 2, true));
+        scalesPanel.setLayout(new javax.swing.BoxLayout(scalesPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout scalesPanelLayout = new javax.swing.GroupLayout(scalesPanel);
-        scalesPanel.setLayout(scalesPanelLayout);
-        scalesPanelLayout.setHorizontalGroup(
-            scalesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        scalesPanelLayout.setVerticalGroup(
-            scalesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/images.png"))); // NOI18N
+        jLabel4.setText("jLabel4");
+        jLabel4.setAlignmentX(0.5F);
+        scalesPanel.add(jLabel4);
+
+        scalesDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        scalesDescription.setText("<html> <center> Explore major, minor, and<br> pentatonic scales for soloing<br> and improvisation. </center> </html>");
+        scalesDescription.setAlignmentX(0.5F);
+        scalesPanel.add(scalesDescription);
+
+        scalesPrices.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        scalesPrices.setForeground(new java.awt.Color(255, 51, 51));
+        scalesPrices.setText("$59.99");
+        scalesPrices.setAlignmentX(0.5F);
+        scalesPanel.add(scalesPrices);
 
         IntermediateClassContainer.add(scalesPanel);
 
         barreChordsPanel.setBackground(new java.awt.Color(0, 0, 0));
         barreChordsPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 0, 0), 2));
+        barreChordsPanel.setLayout(new javax.swing.BoxLayout(barreChordsPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout barreChordsPanelLayout = new javax.swing.GroupLayout(barreChordsPanel);
-        barreChordsPanel.setLayout(barreChordsPanelLayout);
-        barreChordsPanelLayout.setHorizontalGroup(
-            barreChordsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        barreChordsPanelLayout.setVerticalGroup(
-            barreChordsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/E-major-barre-shape-1.jpg"))); // NOI18N
+        jLabel5.setText("jLabel5");
+        jLabel5.setAlignmentX(0.5F);
+        barreChordsPanel.add(jLabel5);
+
+        barrechordsDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        barrechordsDescription.setText("<html> <center> Develop finger strength and<br> master movable chord shapes<br> across the guitar fretboard. </center> </html>");
+        barrechordsDescription.setAlignmentX(0.5F);
+        barreChordsPanel.add(barrechordsDescription);
+
+        barrechordsPrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        barrechordsPrice.setForeground(new java.awt.Color(255, 51, 51));
+        barrechordsPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        barrechordsPrice.setText("$59.99");
+        barrechordsPrice.setAlignmentX(0.5F);
+        barreChordsPanel.add(barrechordsPrice);
 
         IntermediateClassContainer.add(barreChordsPanel);
 
         intermediateTheoryPanel.setBackground(new java.awt.Color(0, 0, 0));
         intermediateTheoryPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 0, 0), 2, true));
+        intermediateTheoryPanel.setLayout(new javax.swing.BoxLayout(intermediateTheoryPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout intermediateTheoryPanelLayout = new javax.swing.GroupLayout(intermediateTheoryPanel);
-        intermediateTheoryPanel.setLayout(intermediateTheoryPanelLayout);
-        intermediateTheoryPanelLayout.setHorizontalGroup(
-            intermediateTheoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        intermediateTheoryPanelLayout.setVerticalGroup(
-            intermediateTheoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/images (1).jpg"))); // NOI18N
+        jLabel6.setText("jLabel6");
+        jLabel6.setAlignmentX(0.5F);
+        intermediateTheoryPanel.add(jLabel6);
+
+        intermediateTheoryDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        intermediateTheoryDescription.setText("<html>\n<center>\nExplore chord progressions,<br>\nkey signatures, and the<br>\nprinciples of harmonization.\n</center>\n</html>");
+        intermediateTheoryDescription.setAlignmentX(0.5F);
+        intermediateTheoryPanel.add(intermediateTheoryDescription);
+
+        intermediateTheoryDescriptionPrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        intermediateTheoryDescriptionPrice.setForeground(new java.awt.Color(255, 51, 51));
+        intermediateTheoryDescriptionPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        intermediateTheoryDescriptionPrice.setText("$59.99");
+        intermediateTheoryDescriptionPrice.setAlignmentX(0.5F);
+        intermediateTheoryPanel.add(intermediateTheoryDescriptionPrice);
 
         IntermediateClassContainer.add(intermediateTheoryPanel);
 
@@ -1231,7 +1388,7 @@ private void saveRegistration() throws java.io.IOException {
                         .addComponent(barreChordsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(117, 117, 117)
                         .addComponent(intermediateTheoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(160, Short.MAX_VALUE))
+                .addContainerGap(478, Short.MAX_VALUE))
         );
         intermediateClassSelectionLayout.setVerticalGroup(
             intermediateClassSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1250,7 +1407,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addComponent(barreChordsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(intermediateTheoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(scalesLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(387, Short.MAX_VALUE))
+                .addContainerGap(648, Short.MAX_VALUE))
         );
 
         getContentPane().add(intermediateClassSelection, "card9");
@@ -1261,53 +1418,76 @@ private void saveRegistration() throws java.io.IOException {
         advancedCoursePanel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         advancedCoursePanel.setText("<html><center>Advanced <br>Courses</center></html>");
 
+        advancedClassContainer.setPreferredSize(new java.awt.Dimension(760, 300));
         advancedClassContainer.setLayout(new java.awt.GridLayout(1, 3, 30, 0));
 
         compositionPanel.setBackground(new java.awt.Color(0, 0, 0));
         compositionPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 0, 0), 2, true));
+        compositionPanel.setLayout(new javax.swing.BoxLayout(compositionPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout compositionPanelLayout = new javax.swing.GroupLayout(compositionPanel);
-        compositionPanel.setLayout(compositionPanelLayout);
-        compositionPanelLayout.setHorizontalGroup(
-            compositionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        compositionPanelLayout.setVerticalGroup(
-            compositionPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/musicComposition.jpg"))); // NOI18N
+        jLabel7.setText("jLabel7");
+        jLabel7.setAlignmentX(0.5F);
+        compositionPanel.add(jLabel7);
+
+        compositionDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        compositionDescription.setText("<html> <center> Develop original musical pieces<br> using melody, harmony, and<br> effective song structure. </center> </html>");
+        compositionDescription.setAlignmentX(0.5F);
+        compositionPanel.add(compositionDescription);
+
+        compositionPrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        compositionPrice.setForeground(new java.awt.Color(255, 51, 51));
+        compositionPrice.setText("$69.99");
+        compositionPrice.setAlignmentX(0.5F);
+        compositionPanel.add(compositionPrice);
 
         advancedClassContainer.add(compositionPanel);
 
         fingerstyleTechniques.setBackground(new java.awt.Color(0, 0, 0));
         fingerstyleTechniques.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 0, 0), 2));
+        fingerstyleTechniques.setLayout(new javax.swing.BoxLayout(fingerstyleTechniques, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout fingerstyleTechniquesLayout = new javax.swing.GroupLayout(fingerstyleTechniques);
-        fingerstyleTechniques.setLayout(fingerstyleTechniquesLayout);
-        fingerstyleTechniquesLayout.setHorizontalGroup(
-            fingerstyleTechniquesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        fingerstyleTechniquesLayout.setVerticalGroup(
-            fingerstyleTechniquesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fingerstyle.jpg"))); // NOI18N
+        jLabel8.setText("jLabel8");
+        jLabel8.setAlignmentX(0.5F);
+        fingerstyleTechniques.add(jLabel8);
+
+        fingerstyleDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        fingerstyleDescription.setText("<html> <center> Master independent fingerpicking,<br> complex picking patterns, and<br> advanced fingerstyle arrangements. </center> </html>");
+        fingerstyleDescription.setAlignmentX(0.5F);
+        fingerstyleTechniques.add(fingerstyleDescription);
+
+        fingerstylePrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        fingerstylePrice.setForeground(new java.awt.Color(255, 51, 51));
+        fingerstylePrice.setText("$69.99");
+        fingerstylePrice.setAlignmentX(0.5F);
+        fingerstyleTechniques.add(fingerstylePrice);
 
         advancedClassContainer.add(fingerstyleTechniques);
 
         advancedTheoryPanel.setBackground(new java.awt.Color(0, 0, 0));
         advancedTheoryPanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 0, 0), 2, true));
+        advancedTheoryPanel.setLayout(new javax.swing.BoxLayout(advancedTheoryPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        javax.swing.GroupLayout advancedTheoryPanelLayout = new javax.swing.GroupLayout(advancedTheoryPanel);
-        advancedTheoryPanel.setLayout(advancedTheoryPanelLayout);
-        advancedTheoryPanelLayout.setHorizontalGroup(
-            advancedTheoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 232, Short.MAX_VALUE)
-        );
-        advancedTheoryPanelLayout.setVerticalGroup(
-            advancedTheoryPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 140, Short.MAX_VALUE)
-        );
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/advguitar.jpg"))); // NOI18N
+        jLabel9.setText("jLabel9");
+        jLabel9.setAlignmentX(0.5F);
+        advancedTheoryPanel.add(jLabel9);
+
+        advancedtheoryDescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        advancedtheoryDescription.setText("<html> <center> Explore musical modes,<br> extended chords, and complex<br> harmonic structures. </center> </html>");
+        advancedtheoryDescription.setAlignmentX(0.5F);
+        advancedTheoryPanel.add(advancedtheoryDescription);
+
+        advancedtheoryPrice.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        advancedtheoryPrice.setForeground(new java.awt.Color(255, 51, 51));
+        advancedtheoryPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        advancedtheoryPrice.setText("$69.99");
+        advancedtheoryPrice.setAlignmentX(0.5F);
+        advancedTheoryPanel.add(advancedtheoryPrice);
 
         advancedClassContainer.add(advancedTheoryPanel);
 
@@ -1350,7 +1530,7 @@ private void saveRegistration() throws java.io.IOException {
                         .addComponent(fingerstyle)
                         .addGap(94, 94, 94)
                         .addComponent(advancedTheory, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(160, Short.MAX_VALUE))
+                .addContainerGap(478, Short.MAX_VALUE))
         );
         advancedClassSelectionLayout.setVerticalGroup(
             advancedClassSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1369,7 +1549,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addComponent(fingerstyle, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(advancedTheory, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(composition, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(387, Short.MAX_VALUE))
+                .addContainerGap(648, Short.MAX_VALUE))
         );
 
         getContentPane().add(advancedClassSelection, "card10");
@@ -1409,7 +1589,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addGroup(instructorSelectionLayout.createSequentialGroup()
                         .addGap(455, 455, 455)
                         .addComponent(btnSelect, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(309, Short.MAX_VALUE))
+                .addContainerGap(627, Short.MAX_VALUE))
         );
         instructorSelectionLayout.setVerticalGroup(
             instructorSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1422,7 +1602,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addComponent(lblResult, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(151, 151, 151)
                 .addComponent(btnSelect, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(447, Short.MAX_VALUE))
+                .addContainerGap(860, Short.MAX_VALUE))
         );
 
         getContentPane().add(instructorSelection, "card11");
@@ -1452,13 +1632,13 @@ private void saveRegistration() throws java.io.IOException {
         cartPanelLayout.setHorizontalGroup(
             cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(cartPanelLayout.createSequentialGroup()
-                .addContainerGap(225, Short.MAX_VALUE)
+                .addContainerGap(384, Short.MAX_VALUE)
                 .addGroup(cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addComponent(checkoutButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(cartScrollPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 562, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(reviewCartLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(237, Short.MAX_VALUE))
+                .addContainerGap(396, Short.MAX_VALUE))
         );
         cartPanelLayout.setVerticalGroup(
             cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1469,7 +1649,7 @@ private void saveRegistration() throws java.io.IOException {
                 .addComponent(cartScrollPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 311, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(checkoutButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(371, Short.MAX_VALUE))
+                .addContainerGap(788, Short.MAX_VALUE))
         );
 
         getContentPane().add(cartPanel, "card12");
@@ -1547,7 +1727,7 @@ private void saveRegistration() throws java.io.IOException {
                             .addComponent(cvvTextField)
                             .addComponent(billingAddressTextField)
                             .addComponent(zipCodeTextField)
-                            .addComponent(emailTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 640, Short.MAX_VALUE)))
+                            .addComponent(emailTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 958, Short.MAX_VALUE)))
                     .addGroup(checkoutPanelLayout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(confirmButton)))
@@ -1578,7 +1758,7 @@ private void saveRegistration() throws java.io.IOException {
                     .addComponent(billingAddressLabel))
                 .addGroup(checkoutPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(checkoutPanelLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 484, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 873, Short.MAX_VALUE)
                         .addGroup(checkoutPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(emailTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(emailLabel)))
@@ -1610,18 +1790,31 @@ private void saveRegistration() throws java.io.IOException {
 
     private void boxClassesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxClassesActionPerformed
         // TODO add your handling code here:
+        loadClassStudents(intermediateStudentTable, "Intermediate", boxClasses);
     }//GEN-LAST:event_boxClassesActionPerformed
 
     private void backToClassOverview1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backToClassOverview1ActionPerformed
         // TODO add your handling code here:
+        java.awt.CardLayout layout =
+        (java.awt.CardLayout) getContentPane().getLayout();
+
+    layout.show(getContentPane(), "card3");
     }//GEN-LAST:event_backToClassOverview1ActionPerformed
 
     private void beginnerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_beginnerButtonActionPerformed
         // TODO add your handling code here:
+        java.awt.CardLayout layout =
+        (java.awt.CardLayout) getContentPane().getLayout();
+
+    layout.show(getContentPane(), "card4");
     }//GEN-LAST:event_beginnerButtonActionPerformed
 
     private void intermediateButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_intermediateButtonActionPerformed
         // TODO add your handling code here:
+        java.awt.CardLayout layout =
+        (java.awt.CardLayout) getContentPane().getLayout();
+
+    layout.show(getContentPane(), "card5");
     }//GEN-LAST:event_intermediateButtonActionPerformed
 
     private void logoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutButtonActionPerformed
@@ -1712,6 +1905,40 @@ if (persistRegistration()) {
 
     }//GEN-LAST:event_advancedBackButtonActionPerformed
 
+    private void advancedButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_advancedButtonActionPerformed
+        // TODO add your handling code here:
+        java.awt.CardLayout layout =
+        (java.awt.CardLayout) getContentPane().getLayout();
+
+    layout.show(getContentPane(), "card6");
+    }//GEN-LAST:event_advancedButtonActionPerformed
+
+    private void backToClassOverviewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backToClassOverviewActionPerformed
+        // TODO add your handling code here:
+        java.awt.CardLayout layout =
+        (java.awt.CardLayout) getContentPane().getLayout();
+
+    layout.show(getContentPane(), "card3");
+    }//GEN-LAST:event_backToClassOverviewActionPerformed
+
+    private void backToClassOverview2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backToClassOverview2ActionPerformed
+        // TODO add your handling code here:
+    java.awt.CardLayout layout =
+        (java.awt.CardLayout) getContentPane().getLayout();
+
+    layout.show(getContentPane(), "card3");
+    }//GEN-LAST:event_backToClassOverview2ActionPerformed
+
+    private void boxClasses1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxClasses1ActionPerformed
+        // TODO add your handling code here:
+    loadClassStudents(advancedStudentTable, "Advanced", boxClasses1);
+    }//GEN-LAST:event_boxClasses1ActionPerformed
+
+    private void guitarTypeComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_guitarTypeComboBoxActionPerformed
+        // TODO add your handling code here:
+        loadClassStudents(studentTable, "Beginner", guitarTypeComboBox);
+    }//GEN-LAST:event_guitarTypeComboBoxActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1740,8 +1967,6 @@ if (persistRegistration()) {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JToggleButton Beginner;
     private javax.swing.JPanel IntermediateClassContainer;
-    private javax.swing.JPanel IntermediateClassContainer1;
-    private javax.swing.JPanel IntermediateClassContainer2;
     private javax.swing.JButton advancedBackButton;
     private javax.swing.JButton advancedButton;
     private javax.swing.JPanel advancedClassContainer;
@@ -1754,14 +1979,20 @@ if (persistRegistration()) {
     private javax.swing.JTable advancedStudentTable;
     private javax.swing.JLabel advancedTheory;
     private javax.swing.JPanel advancedTheoryPanel;
+    private javax.swing.JLabel advancedtheoryDescription;
+    private javax.swing.JLabel advancedtheoryPrice;
     private javax.swing.JButton backToClassOverview;
     private javax.swing.JButton backToClassOverview1;
     private javax.swing.JButton backToClassOverview2;
     private javax.swing.JLabel barreChordsLabel;
     private javax.swing.JPanel barreChordsPanel;
+    private javax.swing.JLabel barrechordsDescription;
+    private javax.swing.JLabel barrechordsPrice;
     private javax.swing.JButton basicBackButton;
+    private javax.swing.JLabel basicTheoryDescription;
     private javax.swing.JLabel basicTheoryLabel;
     private javax.swing.JPanel basicTheoryPanel;
+    private javax.swing.JLabel basicTheoryPrice;
     private javax.swing.JButton beginnerButton;
     private javax.swing.JPanel beginnerClassContainer;
     private javax.swing.JPanel beginnerClassSelection;
@@ -1781,11 +2012,15 @@ if (persistRegistration()) {
     private javax.swing.JPanel checkoutPanel;
     private javax.swing.JLabel classOverviewLabel;
     private javax.swing.JComboBox<String> cmbInstructor;
+    private javax.swing.JLabel commonChordsDescription;
     private javax.swing.JLabel commonChordsLabel;
     private javax.swing.JPanel commonChordsPanel;
+    private javax.swing.JLabel commonChordsPrice;
     private javax.swing.JScrollPane companyNameScroll;
     private javax.swing.JLabel composition;
+    private javax.swing.JLabel compositionDescription;
     private javax.swing.JPanel compositionPanel;
+    private javax.swing.JLabel compositionPrice;
     private javax.swing.JButton confirmButton;
     private javax.swing.JLabel cvvLabel;
     private javax.swing.JTextField cvvTextField;
@@ -1794,9 +2029,13 @@ if (persistRegistration()) {
     private javax.swing.JLabel fNameLabel;
     private javax.swing.JTextField fNameTextField;
     private javax.swing.JLabel fingerstyle;
+    private javax.swing.JLabel fingerstyleDescription;
+    private javax.swing.JLabel fingerstylePrice;
     private javax.swing.JPanel fingerstyleTechniques;
+    private javax.swing.JLabel guitarBasicsDescription;
     private javax.swing.JLabel guitarBasicsLabel;
     private javax.swing.JPanel guitarBasicsPanel;
+    private javax.swing.JLabel guitarBasicsPrice;
     private javax.swing.JComboBox<String> guitarTypeComboBox;
     private javax.swing.JLabel guitarTypeLabel;
     private javax.swing.JLabel instructorLabel;
@@ -1810,9 +2049,20 @@ if (persistRegistration()) {
     private javax.swing.JLabel intermediateStudentListLabel;
     private javax.swing.JScrollPane intermediateStudentListScroll;
     private javax.swing.JTable intermediateStudentTable;
+    private javax.swing.JLabel intermediateTheoryDescription;
+    private javax.swing.JLabel intermediateTheoryDescriptionPrice;
     private javax.swing.JLabel intermediateTheoryLabel;
     private javax.swing.JPanel intermediateTheoryPanel;
     private javax.swing.JLabel introCoursePanel;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
@@ -1838,10 +2088,10 @@ if (persistRegistration()) {
     private javax.swing.JPasswordField passwordField;
     private javax.swing.JScrollPane passwordScroll;
     private javax.swing.JLabel reviewCartLabel2;
+    private javax.swing.JLabel scalesDescription;
     private javax.swing.JLabel scalesLabel;
     private javax.swing.JPanel scalesPanel;
-    private javax.swing.JPanel scalesPanel1;
-    private javax.swing.JPanel scalesPanel2;
+    private javax.swing.JLabel scalesPrices;
     private javax.swing.JLabel selectClassToViewLabel;
     private javax.swing.JPanel staffClassOverview;
     private javax.swing.JPanel studentLevelSelect;
