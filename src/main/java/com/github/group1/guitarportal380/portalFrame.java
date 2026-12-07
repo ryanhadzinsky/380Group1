@@ -61,7 +61,7 @@ cartSummary.setEditable(false);
 cartSummary.setFont(new java.awt.Font(
         "Monospaced", java.awt.Font.PLAIN, 16));
 
-cartScrollPanel2.setViewportView(cartSummary);
+setupCart();
 
 // Add navigation to the difficulty buttons.
 Beginner.addActionListener(
@@ -72,6 +72,65 @@ jToggleButton2.addActionListener(
 
 jToggleButton3.addActionListener(
         e -> chooseDifficulty("Advanced", "card10"));
+
+
+
+// Staff navigation and class lists.
+advancedButton.addActionListener(e -> showStaffList("Advanced"));
+backToClassOverview.addActionListener(e -> showCard("card3"));
+backToClassOverview2.addActionListener(e -> showCard("card3"));
+
+boxClasses.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+    "All Classes", "Scales", "Barre Chords", "Intermediate Theory"
+}));
+
+boxClasses1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+    "All Classes", "Composition", "Fingerstyle Techniques", "Advanced Theory"
+}));
+
+boxClasses1.addActionListener(e -> {
+    if (!loggedInStaff.isBlank()) showStaffList("Advanced");
+});
+
+// The three instructor accounts.
+cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+    "Select Instructor", "Dr. Smith", "Prof. Lee", "Ms. Garcia"
+}));
+
+// Payment processing is NOT implemented: don't accept card data.
+cardTextField.setEnabled(false);
+cvvTextField.setEnabled(false);
+billingAddressTextField.setEnabled(false);
+zipCodeTextField.setEnabled(false);
+
+cardTextField.setToolTipText("Registration demo: no payment processed");
+cvvTextField.setToolTipText("Registration demo: no payment processed");
+
+// Create staff accounts if they do not already exist.
+try {
+    java.util.Map<String, String> created = PortalStore.seedStaff();
+
+    if (!created.isEmpty()) {
+        StringBuilder credentials = new StringBuilder(
+             "GUITAR HUB LOGIN CREDENTIALS\n"
+    + "--------------------------------\n\n"
+    + "STUDENT LOGIN\n"
+    + "Username: Any student username\n"
+    + "Password: student123\n\n"
+    + "STAFF LOGIN\n");
+
+        created.forEach((u, p) -> credentials.append(u)
+            .append(" : ").append(p).append("\n"));
+
+        java.awt.EventQueue.invokeLater(() ->
+            javax.swing.JOptionPane.showMessageDialog(this,
+                credentials.toString(),
+                "Staff credentials",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE));
+    }
+} catch (Exception ex) {
+    showError(ex);
+}
 
 
         java.awt.Dimension size = new java.awt.Dimension(1000, 700);
@@ -246,246 +305,321 @@ private void setUpPanelClicks() {
 }
 
 
-// Called after a successful student login.
-public void startStudentSession(
-        String fullName, String username) {
 
-    registrationId =
-            java.util.UUID.randomUUID().toString();
+// Fields and methods belong inside portalFrame, OUTSIDE its constructor.
+private javax.swing.JTable cartTable;
+private javax.swing.JLabel cartTotalLabel;
+private java.util.List<PortalStore.Course> cartRows = new java.util.ArrayList<>();
+private String studentEmail = "";
+private String studentStatus = "DRAFT";
+private String loggedInStaff = "";
 
-    studentName = fullName;
-    loginUsername = username;
+private void showError(Exception ex) {
+    javax.swing.JOptionPane.showMessageDialog(this,
+        ex.getMessage(), "Portal Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+}
 
-    difficulty = "";
-    selectedClass = "";
-    selectedInstructor = "";
+private String money(int cents) {
+    return java.text.NumberFormat.getCurrencyInstance(java.util.Locale.US)
+        .format(cents / 100.0);
+}
 
-    // Save initial student information to Excel.
-    if (persistRegistration()) {
-        newLoginView.clearCredentials();
-        showCard("card7");
+private void setupCart() {
+    javax.swing.table.DefaultTableModel model =
+        new javax.swing.table.DefaultTableModel(
+            new Object[] {"Class", "Level", "Instructor", "Price"}, 0) {
+                @Override public boolean isCellEditable(int row, int col) {
+                    return false;
+                }
+            };
+    cartTable = new javax.swing.JTable(model);
+    cartTable.setRowHeight(27);
+    cartTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+    javax.swing.JButton add = new javax.swing.JButton("Add Another Class");
+    javax.swing.JButton remove = new javax.swing.JButton("Remove Selected Class");
+    add.addActionListener(e -> showCard("card7"));
+    remove.addActionListener(e -> removeSelectedClass());
+
+    javax.swing.JPanel buttonRow = new javax.swing.JPanel();
+    buttonRow.add(add);
+    buttonRow.add(remove);
+    cartTotalLabel = new javax.swing.JLabel("Total: $0.00 (demo prices)");
+
+    javax.swing.JPanel bottom = new javax.swing.JPanel(
+        new java.awt.BorderLayout());
+    bottom.add(buttonRow, java.awt.BorderLayout.CENTER);
+    bottom.add(cartTotalLabel, java.awt.BorderLayout.SOUTH);
+
+    javax.swing.JPanel whole = new javax.swing.JPanel(
+        new java.awt.BorderLayout());
+    whole.add(new javax.swing.JScrollPane(cartTable),
+        java.awt.BorderLayout.CENTER);
+    whole.add(bottom, java.awt.BorderLayout.SOUTH);
+    cartScrollPanel2.setViewportView(whole);
+}
+
+private void refreshCart() throws Exception {
+    cartRows = PortalStore.courses(registrationId);
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) cartTable.getModel();
+    model.setRowCount(0);
+    int total = 0;
+    for (PortalStore.Course c : cartRows) {
+        model.addRow(new Object[]{c.title(), c.level(),
+            c.instructor(), money(c.cents())});
+        total += c.cents();
     }
+    cartTotalLabel.setText("Total: " + money(total) + " (demo prices)");
+    checkoutButton2.setEnabled(!cartRows.isEmpty());
 }
 
-// Called after a successful staff login.
-public void startStaffSession() {
-    newLoginView.clearCredentials();
-    showCard("card3");
-}
-
-// Save difficulty and open the correct selection screen.
-private void chooseDifficulty(String level, String card) {
-
-    difficulty = level;
-
-    // Clear previous choices if the level changes.
-    selectedClass = "";
-    selectedInstructor = "";
-
-    if (persistRegistration()) {
-
-        Beginner.setSelected(false);
-        jToggleButton2.setSelected(false);
-        jToggleButton3.setSelected(false);
-
-        showCard(card);
+private void removeSelectedClass() {
+    int viewRow = cartTable.getSelectedRow();
+    if (viewRow < 0) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Select a class in the table first.");
+        return;
     }
-}
-
-// Save selected class and open instructor selection.
-private void chooseClass(String className) {
-
-    selectedClass = className;
-    selectedInstructor = "";
-
-    if (persistRegistration()) {
-
-        cmbInstructor.setSelectedIndex(0);
-        lblResult.setText("Instructor Details");
-
-        showCard("card11");
-    }
-}
-
-// Safely save changes and report errors.
-private boolean persistRegistration() {
-
     try {
-        saveRegistration();
-        return true;
-
+        int modelRow = cartTable.convertRowIndexToModel(viewRow);
+        PortalStore.removeCourse(registrationId,
+            cartRows.get(modelRow).title());
+        studentStatus = "DRAFT";
+        refreshCart();
     } catch (Exception ex) {
+        showError(ex);
+    }
+}
 
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                "Could not save the registration to Excel:\n"
-                        + ex.getMessage(),
-                "Excel save error",
-                javax.swing.JOptionPane.ERROR_MESSAGE);
+private String levelCard(String level) {
+    return switch (level) {
+        case "Beginner" -> "card8";
+        case "Intermediate" -> "card9";
+        case "Advanced" -> "card10";
+        default -> "card7";
+    };
+}
 
+private void saveDraft() throws Exception {
+    PortalStore.saveProgress(new PortalStore.Student(
+        registrationId, studentName, loginUsername,
+        difficulty, selectedClass, selectedInstructor,
+        studentEmail, studentStatus));
+}
+
+public void startStudentSession(String name, String username) {
+    try {
+        PortalStore.Student s = PortalStore.loginStudent(name, username);
+        registrationId = s.id();
+        studentName = s.name();
+        loginUsername = s.username();
+        difficulty = s.level();
+        selectedClass = s.pendingClass();
+        selectedInstructor = s.pendingInstructor();
+        studentEmail = s.email();
+        studentStatus = s.status();
+        emailTextField.setText(studentEmail);
+        newLoginView.clearCredentials();
+
+        if (difficulty.isBlank()) {
+            showCard("card7");
+        } else if (!selectedClass.isBlank()) {
+            cmbInstructor.setSelectedIndex(0);
+            showCard("card11");
+        } else if (!PortalStore.courses(registrationId).isEmpty()) {
+            refreshCart();
+            showCard("CHECKOUT".equals(studentStatus) ? "card13" : "card12");
+        } else {
+            showCard(levelCard(difficulty));
+        }
+    } catch (Exception ex) {
+        showError(ex);
+    }
+}
+
+public boolean startStaffSession(String username, String password) {
+    try {
+        String teacher = PortalStore.authenticateStaff(username, password);
+        if (teacher == null) return false;
+        loggedInStaff = teacher;
+        newLoginView.clearCredentials();
+        classOverviewLabel.setText("Class Overview — " + teacher);
+        showCard("card3");
+        return true;
+    } catch (Exception ex) {
+        showError(ex);
         return false;
     }
 }
 
-
-
-private void saveRegistration() throws java.io.IOException {
-
-    // Create the storage folder if it doesn't exist.
-    java.nio.file.Files.createDirectories(
-            EXCEL_PATH.getParent());
-
-    org.apache.poi.ss.usermodel.Workbook workbook;
-
-    // Open the existing Excel file, or create a new one.
-    if (java.nio.file.Files.isRegularFile(EXCEL_PATH)
-            && java.nio.file.Files.size(EXCEL_PATH) > 0) {
-
-        try (java.io.InputStream in =
-                new java.io.BufferedInputStream(
-                        java.nio.file.Files.newInputStream(
-                                EXCEL_PATH))) {
-
-            workbook =
-                    org.apache.poi.ss.usermodel.WorkbookFactory
-                            .create(in);
-        }
-
-    } else {
-        workbook =
-                new org.apache.poi.xssf.usermodel.XSSFWorkbook();
-    }
-
-    // Write to a temporary file first to reduce corruption risk.
-    java.nio.file.Path tempFile =
-            java.nio.file.Files.createTempFile(
-                    EXCEL_PATH.getParent(),
-                    "portal-", ".xlsx");
-
-    boolean written = false;
-
-    try (org.apache.poi.ss.usermodel.Workbook wb = workbook) {
-
-        // Use the Registrations worksheet.
-        org.apache.poi.ss.usermodel.Sheet sheet =
-                wb.getSheet("Registrations");
-
-        if (sheet == null) {
-
-            sheet = wb.createSheet("Registrations");
-
-            org.apache.poi.ss.usermodel.Row header =
-                    sheet.createRow(0);
-
-            String[] titles = {
-                "Registration ID",
-                "Student Name",
-                "Username",
-                "Difficulty",
-                "Class",
-                "Instructor"
-            };
-
-            for (int i = 0; i < titles.length; i++) {
-                header.createCell(i).setCellValue(titles[i]);
-            }
-
-        } else if (sheet.getRow(0) == null
-                || sheet.getRow(0).getCell(0) == null
-                || !"Registration ID".equals(
-                        sheet.getRow(0)
-                                .getCell(0)
-                                .getStringCellValue())) {
-
-            throw new java.io.IOException(
-                    "The 'Registrations' sheet exists "
-                    + "but has different column headings.");
-        }
-
-        // Find the current registration's existing row.
-        org.apache.poi.ss.usermodel.Row row = null;
-
-        for (int n = 1; n <= sheet.getLastRowNum(); n++) {
-
-            org.apache.poi.ss.usermodel.Row r =
-                    sheet.getRow(n);
-
-            if (r != null
-                    && r.getCell(0) != null
-                    && registrationId.equals(
-                            r.getCell(0).getStringCellValue())) {
-
-                row = r;
-                break;
-            }
-        }
-
-        // If this registration doesn't exist, add a row.
-        if (row == null) {
-            row = sheet.createRow(sheet.getLastRowNum() + 1);
-        }
-
-        // Current student registration data.
-        String[] values = {
-            registrationId,
-            studentName,
-            loginUsername,
-            difficulty,
-            selectedClass,
-            selectedInstructor
-        };
-
-        // Update the existing cells or create them.
-        for (int i = 0; i < values.length; i++) {
-
-            org.apache.poi.ss.usermodel.Cell cell =
-                    row.getCell(i);
-
-            if (cell == null) {
-                cell = row.createCell(i);
-            }
-
-            cell.setCellValue(values[i]);
-        }
-
-        // Save the updated workbook.
-        try (java.io.OutputStream out =
-                java.nio.file.Files.newOutputStream(tempFile)) {
-
-            wb.write(out);
-        }
-
-        written = true;
-
-    } finally {
-
-        if (!written) {
-            java.nio.file.Files.deleteIfExists(tempFile);
-        }
-    }
-
-    // Replace the existing spreadsheet with the updated version.
+private void chooseDifficulty(String level, String card) {
+    difficulty = level;
+    selectedClass = "";
+    selectedInstructor = "";
+    studentStatus = "DRAFT";
     try {
-
-        try {
-            java.nio.file.Files.move(
-                    tempFile,
-                    EXCEL_PATH,
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING,
-                    java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-
-        } catch (java.nio.file.AtomicMoveNotSupportedException ex) {
-
-            java.nio.file.Files.move(
-                    tempFile,
-                    EXCEL_PATH,
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        }
-
-    } finally {
-        java.nio.file.Files.deleteIfExists(tempFile);
+        saveDraft();
+        Beginner.setSelected(false);
+        jToggleButton2.setSelected(false);
+        jToggleButton3.setSelected(false);
+        showCard(card);
+    } catch (Exception ex) {
+        showError(ex);
     }
 }
+
+private void chooseClass(String title) {
+    selectedClass = title;
+    selectedInstructor = "";
+    studentStatus = "DRAFT";
+    try {
+        saveDraft();
+        cmbInstructor.setSelectedIndex(0);
+        lblResult.setText("Select your instructor");
+        showCard("card11");
+    } catch (Exception ex) {
+        showError(ex);
+    }
+}
+
+private void confirmCourseInstructor() {
+    if (selectedClass.isBlank() || cmbInstructor.getSelectedIndex() <= 0) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Select a course and an instructor first.");
+        return;
+    }
+    try {
+        String teacher = String.valueOf(cmbInstructor.getSelectedItem());
+        boolean added = PortalStore.addCourse(registrationId,
+            difficulty, selectedClass, teacher);
+        selectedClass = "";
+        selectedInstructor = "";
+        studentStatus = "DRAFT";
+        if (!added) {
+            saveDraft(); // Clear pending selection for duplicate classes.
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "That class is already in your cart.");
+        }
+        refreshCart();
+        showCard("card12");
+    } catch (Exception ex) {
+        showError(ex);
+    }
+}
+
+private void showStaffList(String level) {
+    try {
+        String filter = switch (level) {
+            case "Intermediate" -> String.valueOf(boxClasses.getSelectedItem());
+            case "Advanced" -> String.valueOf(boxClasses1.getSelectedItem());
+            default -> "All Classes";
+        };
+        javax.swing.table.DefaultTableModel model =
+            new javax.swing.table.DefaultTableModel(
+                new Object[]{"Student", "Username", "Class", "Email", "Status"}, 0) {
+                    @Override public boolean isCellEditable(int r, int c) {
+                        return false;
+                    }
+                };
+        for (PortalStore.StaffStudent s :
+                PortalStore.studentsForStaff(loggedInStaff, level)) {
+            if (!"All Classes".equals(filter) && !filter.equals(s.course())) {
+                continue;
+            }
+            model.addRow(new Object[]{s.name(), s.username(), s.course(),
+                s.email(), s.status()});
+        }
+        switch (level) {
+            case "Beginner" -> {
+                studentTable.setModel(model);
+                showCard("card4");
+            }
+            case "Intermediate" -> {
+                intermediateStudentTable.setModel(model);
+                showCard("card5");
+            }
+            case "Advanced" -> {
+                advancedStudentTable.setModel(model);
+                showCard("card6");
+            }
+        }
+    } catch (Exception ex) {
+        showError(ex);
+    }
+}
+
+private String receiptBody() {
+    StringBuilder receipt = new StringBuilder();
+    receipt.append("Student: ").append(studentName)
+        .append("\nRegistration ID: ").append(registrationId)
+        .append("\n\nCourses:\n");
+    int total = 0;
+    for (PortalStore.Course c : cartRows) {
+        receipt.append("- ").append(c.title()).append(" (")
+            .append(c.level()).append(") — ").append(c.instructor())
+            .append(" — ").append(money(c.cents())).append("\n");
+        total += c.cents();
+    }
+    receipt.append("\nTOTAL (demo prices): ").append(money(total));
+    return receipt.toString();
+}
+
+private void sendReceipt() {
+    String email = emailTextField.getText().trim();
+    if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Enter a valid email address.");
+        return;
+    }
+    try {
+        refreshCart();
+        if (cartRows.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Add at least one class first.");
+            return;
+        }
+        if ("RECEIPT_SENT".equals(studentStatus)
+                && email.equalsIgnoreCase(studentEmail)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "The confirmation was already sent to that email.");
+            return;
+        }
+        PortalStore.setStatus(registrationId, email, "CHECKOUT");
+        studentEmail = email;
+        studentStatus = "CHECKOUT";
+    } catch (Exception ex) {
+        showError(ex);
+        return;
+    }
+
+    final String student = studentName;
+    final String receipt = receiptBody();
+    final String id = registrationId;
+    confirmButton.setEnabled(false);
+
+    new javax.swing.SwingWorker<Void, Void>() {
+        @Override protected Void doInBackground() throws Exception {
+            ReceiptEmail.send(email, student, receipt);
+            return null;
+        }
+        @Override protected void done() {
+            confirmButton.setEnabled(true);
+            try {
+                get();
+                PortalStore.setStatus(id, email, "RECEIPT_SENT");
+                studentStatus = "RECEIPT_SENT";
+                javax.swing.JOptionPane.showMessageDialog(portalFrame.this,
+                    "EmailJS accepted the confirmation for " + email);
+                refreshCart();
+                showCard("card12");
+            } catch (Exception ex) {
+                showError(ex);
+            }
+        }
+    }.execute();
+}
+
 
 
 
@@ -1975,38 +2109,34 @@ private void saveRegistration() throws java.io.IOException {
 
     private void boxClassesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxClassesActionPerformed
         // TODO add your handling code here:
-        loadClassStudents(intermediateStudentTable, "Intermediate", boxClasses);
+        if (!loggedInStaff.isBlank()) {
+    showStaffList("Intermediate");
+}
     }//GEN-LAST:event_boxClassesActionPerformed
 
     private void backToClassOverview1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backToClassOverview1ActionPerformed
         // TODO add your handling code here:
-        java.awt.CardLayout layout =
-        (java.awt.CardLayout) getContentPane().getLayout();
-
-    layout.show(getContentPane(), "card3");
+        showCard("card3");
     }//GEN-LAST:event_backToClassOverview1ActionPerformed
 
     private void beginnerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_beginnerButtonActionPerformed
         // TODO add your handling code here:
-        java.awt.CardLayout layout =
-        (java.awt.CardLayout) getContentPane().getLayout();
-
-    layout.show(getContentPane(), "card4");
+        showStaffList("Beginner");
     }//GEN-LAST:event_beginnerButtonActionPerformed
 
     private void intermediateButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_intermediateButtonActionPerformed
         // TODO add your handling code here:
-        java.awt.CardLayout layout =
-        (java.awt.CardLayout) getContentPane().getLayout();
-
-    layout.show(getContentPane(), "card5");
+        showStaffList("Intermediate");
     }//GEN-LAST:event_intermediateButtonActionPerformed
 
     private void logoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutButtonActionPerformed
         // TODO add your handling code here:
-        registrationId = "";
-        newLoginView.clearCredentials();
-        showCard("card2");
+
+registrationId = "";
+loggedInStaff = "";
+newLoginView.clearCredentials();
+showCard("card2");
+
     }//GEN-LAST:event_logoutButtonActionPerformed
 
     private void cmbInstructorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbInstructorActionPerformed
@@ -2015,42 +2145,15 @@ private void saveRegistration() throws java.io.IOException {
 
     private void btnSelectActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSelectActionPerformed
         // TODO add your handling code here:
-        
-String instructor =
-        String.valueOf(cmbInstructor.getSelectedItem()).trim();
+        confirmCourseInstructor();
 
-if (instructor.isEmpty()) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Please select an instructor.");
-    return;
-}
 
-// Record the selected instructor.
-selectedInstructor = instructor;
-
-// Update Excel before proceeding.
-if (persistRegistration()) {
-
-    lblResult.setText("You selected: " + instructor);
-
-    // Populate the cart with all saved selections.
-    cartSummary.setText(
-            "Student: " + studentName + "\n"
-            + "Username: " + loginUsername + "\n"
-            + "Difficulty: " + difficulty + "\n"
-            + "Class: " + selectedClass + "\n"
-            + "Instructor: " + selectedInstructor + "\n");
-
-    cartSummary.setCaretPosition(0);
-
-    // Open shopping cart.
-    showCard("card12");
-}
 
     }//GEN-LAST:event_btnSelectActionPerformed
 
     private void confirmButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmButtonActionPerformed
         // TODO add your handling code here:
+        sendReceipt();
     }//GEN-LAST:event_confirmButtonActionPerformed
 
     private void fNameTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fNameTextFieldActionPerformed
@@ -2079,9 +2182,26 @@ if (persistRegistration()) {
 
     private void checkoutButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkoutButton2ActionPerformed
         // TODO add your handling code here:
-        java.awt.CardLayout layout =(java.awt.CardLayout) getContentPane().getLayout();
 
-        layout.show(getContentPane(), "card13");
+try {
+    refreshCart();
+
+    if (cartRows.isEmpty()) {
+        return;
+    }
+
+    if (!"RECEIPT_SENT".equals(studentStatus)) {
+        PortalStore.setStatus(
+                registrationId, studentEmail, "CHECKOUT");
+        studentStatus = "CHECKOUT";
+    }
+
+    showCard("card13");
+
+} catch (Exception ex) {
+    showError(ex);
+}
+
     }//GEN-LAST:event_checkoutButton2ActionPerformed
 
     private void advancedBackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_advancedBackButtonActionPerformed
