@@ -17,14 +17,30 @@ public final class PortalStore {
         System.getProperty("user.home"), "GuitarPortalData", "students.xlsx");
 
     // Demonstration prices until your group sets actual prices.
-    public static int priceCents(String level) {
-        return switch (level) {
-            case "Beginner" -> 5000;
-            case "Intermediate" -> 7500;
-            case "Advanced" -> 10000;
-            default -> throw new IllegalArgumentException("Unknown level: " + level);
-        };
-    }
+
+public static int priceCents(String title) {
+    return switch (title) {
+
+        // Beginner Classes
+        case "Guitar Basics" -> 4999;
+        case "Common Chords" -> 5999;
+        case "Basic Theory" -> 5999;
+
+        // Intermediate Classes
+        case "Scales" -> 5999;
+        case "Barre Chords" -> 5999;
+        case "Intermediate Theory" -> 5999;
+
+        // Advanced Classes
+        case "Composition" -> 6999;
+        case "Fingerstyle Techniques" -> 6999;
+        case "Advanced Theory" -> 6999;
+
+        default -> throw new IllegalArgumentException(
+            "Unknown class: " + title);
+    };
+}
+
 
     public record Student(String id, String name, String username,
             String level, String pendingClass, String pendingInstructor,
@@ -224,7 +240,7 @@ String password = switch (identity[1]) {
                         write(row, 1, title);
                         write(row, 2, level);
                         write(row, 3, instructor);
-                        write(row, 4, String.valueOf(priceCents(level)));
+                        write(row, 4, String.valueOf(priceCents(title)));
                         write(row, 5, "ACTIVE");
                     }
                     write(found, 8, "Y");
@@ -268,7 +284,7 @@ String password = switch (identity[1]) {
                 if ("ACTIVE".equals(read(r, 5))) return false;
                 write(r, 2, level);
                 write(r, 3, teacher);
-                write(r, 4, String.valueOf(priceCents(level)));
+                write(r, 4, String.valueOf(priceCents(title)));
                 write(r, 5, "ACTIVE");
                 clearPending(wb, id);
                 save(wb);
@@ -279,7 +295,7 @@ String password = switch (identity[1]) {
             write(r, 1, title);
             write(r, 2, level);
             write(r, 3, teacher);
-            write(r, 4, String.valueOf(priceCents(level)));
+            write(r, 4, String.valueOf(priceCents(title)));
             write(r, 5, "ACTIVE");
             clearPending(wb, id);
             save(wb);
@@ -311,20 +327,57 @@ String password = switch (identity[1]) {
             throw new IllegalArgumentException("Course not found in cart");
         }
     }
-    public static synchronized List<Course> courses(String id) throws Exception {
-        List<Course> result = new ArrayList<>();
-        try (Workbook wb = open()) {
-            Sheet en = enrollments(wb);
-            for (int i = 1; i <= en.getLastRowNum(); i++) {
-                Row r = en.getRow(i);
-                if (id.equals(read(r, 0)) && "ACTIVE".equals(read(r, 5))) {
-                    result.add(new Course(read(r, 1), read(r, 2), read(r, 3),
-                        Integer.parseInt(read(r, 4))));
+
+public static synchronized List<Course> courses(String id)
+        throws Exception {
+
+    List<Course> result = new ArrayList<>();
+
+    try (Workbook wb = open()) {
+
+        Sheet en = enrollments(wb);
+        boolean updated = false;
+
+        for (int i = 1; i <= en.getLastRowNum(); i++) {
+
+            Row r = en.getRow(i);
+
+            if (r == null) {
+                continue;
+            }
+
+            if (id.equals(read(r, 0))
+                    && "ACTIVE".equals(read(r, 5))) {
+
+                String title = read(r, 1);
+
+                // Get the correct price based on the class.
+                int price = priceCents(title);
+
+                // Update old Excel prices if necessary.
+                if (!String.valueOf(price).equals(read(r, 4))) {
+                    write(r, 4, String.valueOf(price));
+                    updated = true;
                 }
+
+                result.add(new Course(
+                        title,
+                        read(r, 2),
+                        read(r, 3),
+                        price
+                ));
             }
         }
-        return result;
+
+        // Save any updated prices to Excel.
+        if (updated) {
+            save(wb);
+        }
     }
+
+    return result;
+}
+
     public static synchronized List<StaffStudent> studentsForStaff(
             String teacher, String level) throws Exception {
         List<StaffStudent> result = new ArrayList<>();
