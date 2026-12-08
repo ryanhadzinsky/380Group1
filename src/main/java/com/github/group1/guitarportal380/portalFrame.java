@@ -217,9 +217,64 @@ advancedStudentTable.getTableHeader()
 advancedStudentTable.getTableHeader()
         .setPreferredSize(new java.awt.Dimension(0, 40));
  
+styleBeginnerCard();
+
     }
     
-        
+        private void styleBeginnerCard() {
+    java.awt.Color red = new java.awt.Color(185, 28, 28);
+
+    begnnerStudentListLabel.setFont(new java.awt.Font("Segoe UI", 1, 28));
+    begnnerStudentListLabel.setForeground(red);
+    begnnerStudentListLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+    guitarTypeLabel.setText("Class:");
+    backToClassOverview.setText("Back to overview");
+    backToClassOverview.setFocusPainted(false);
+
+    beginnerStudentListScrollPane.setBackground(java.awt.Color.WHITE);
+    beginnerStudentListScrollPane.setBorder(javax.swing.BorderFactory.createLineBorder(red));
+    studentTable.setBorder(javax.swing.BorderFactory.createLineBorder(red));
+    studentTable.setFont(new java.awt.Font("Segoe UI", 0, 14));
+    studentTable.setFillsViewportHeight(true);
+    studentTable.setGridColor(new java.awt.Color(230, 230, 230));
+    studentTable.setRowHeight(40);
+    studentTable.setSelectionBackground(red);
+    studentTable.setSelectionForeground(java.awt.Color.WHITE);
+    studentTable.setShowHorizontalLines(true);
+
+    javax.swing.table.DefaultTableCellRenderer headerRenderer =
+            new javax.swing.table.DefaultTableCellRenderer();
+    headerRenderer.setBackground(red);
+    headerRenderer.setForeground(java.awt.Color.WHITE);
+    headerRenderer.setFont(new java.awt.Font("Segoe UI", 1, 14));
+    headerRenderer.setHorizontalAlignment(javax.swing.JLabel.CENTER);
+    headerRenderer.setOpaque(true);
+    studentTable.getTableHeader().setDefaultRenderer(headerRenderer);
+    studentTable.getTableHeader().setPreferredSize(new java.awt.Dimension(0, 40));
+
+    javax.swing.JPanel left = new javax.swing.JPanel(
+            new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+    left.setOpaque(false);
+    left.add(backToClassOverview);
+
+    javax.swing.JPanel right = new javax.swing.JPanel(
+            new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 6, 0));
+    right.setOpaque(false);
+    right.add(guitarTypeLabel);
+    right.add(guitarTypeComboBox);
+
+    javax.swing.JPanel topBar = new javax.swing.JPanel(new java.awt.BorderLayout());
+    topBar.setBackground(java.awt.Color.WHITE);
+    topBar.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 12, 8, 12));
+    topBar.add(left, java.awt.BorderLayout.WEST);
+    topBar.add(begnnerStudentListLabel, java.awt.BorderLayout.CENTER);
+    topBar.add(right, java.awt.BorderLayout.EAST);
+
+    beginnerStudentList.removeAll();
+    beginnerStudentList.setLayout(new java.awt.BorderLayout());
+    beginnerStudentList.add(topBar, java.awt.BorderLayout.NORTH);
+    beginnerStudentList.add(beginnerStudentListScrollPane, java.awt.BorderLayout.CENTER);
+}
         //Panel event listener
     
  private void loadClassStudents(
@@ -2590,3 +2645,4 @@ try {
     private javax.swing.JTextField zipCodeTextField;
     // End of variables declaration//GEN-END:variables
 }
+
