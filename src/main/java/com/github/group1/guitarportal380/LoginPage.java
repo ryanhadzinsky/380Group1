@@ -31,8 +31,51 @@ public javax.swing.JPanel attachToPortal(portalFrame owner) {
 
     // Detach the GUI-created panel from the separate JFrame.
     getContentPane().remove(jPanel2);
-    jPanel2.setPreferredSize(new java.awt.Dimension(490, 380));
 
+    jPanel2.removeAll();
+    jPanel2.setLayout(new java.awt.GridBagLayout());
+    jPanel2.setPreferredSize(null);
+
+    fullNameField.setColumns(14);
+    jPasswordField1.setColumns(14);
+    jPasswordField2.setColumns(14);
+    jPasswordField3.setColumns(14);
+    jPasswordField4.setColumns(14);
+
+    java.awt.GridBagConstraints c = new java.awt.GridBagConstraints();
+    c.insets = new java.awt.Insets(14, 6, 14, 6);
+    c.anchor = java.awt.GridBagConstraints.EAST;
+
+    // Student full name
+    c.gridx = 0; c.gridy = 0;
+    jPanel2.add(new javax.swing.JLabel("Student full name:"), c);
+    c.gridx = 1; jPanel2.add(fullNameField, c);
+
+    // Student section
+    c.gridx = 0; c.gridy = 1; c.gridwidth = 2;
+    c.anchor = java.awt.GridBagConstraints.CENTER;
+    jPanel2.add(jLabel5, c);
+
+    c.gridwidth = 1; c.anchor = java.awt.GridBagConstraints.EAST;
+    c.gridx = 0; c.gridy = 2; jPanel2.add(jLabel1, c);
+    c.gridx = 1;              jPanel2.add(jPasswordField1, c);
+    c.gridx = 0; c.gridy = 3; jPanel2.add(jLabel2, c);
+    c.gridx = 1;              jPanel2.add(jPasswordField2, c);
+
+    c.gridx = 0; c.gridy = 4; c.gridwidth = 2;
+    c.anchor = java.awt.GridBagConstraints.CENTER;
+    jPanel2.add(jButton1, c);
+
+    // Staff section
+    c.gridy = 5; c.insets = new java.awt.Insets(50, 6, 14, 6);
+    jPanel2.add(jLabel6, c);
+
+    c.insets = new java.awt.Insets(14, 6, 14, 6);
+    c.gridwidth = 1; c.anchor = java.awt.GridBagConstraints.EAST;
+    c.gridx = 0; c.gridy = 6; jPanel2.add(jLabel3, c);
+    c.gridx = 1;              jPanel2.add(jPasswordField4, c);
+    c.gridx = 0; c.gridy = 7; jPanel2.add(jLabel4, c);
+    c.gridx = 1;              jPanel2.add(jPasswordField3, c);
     // Show usernames normally instead of masking them.
     jPasswordField1.setEchoChar((char) 0);
     jPasswordField4.setEchoChar((char) 0);
@@ -42,15 +85,15 @@ public javax.swing.JPanel attachToPortal(portalFrame owner) {
             e -> attemptStudentLogin());
 
     // Add a student full-name field.
-    javax.swing.JPanel nameRow = new javax.swing.JPanel(
-            new java.awt.FlowLayout());
-    nameRow.setBackground(jPanel2.getBackground());
-    nameRow.add(new javax.swing.JLabel("Student full name:"));
-    nameRow.add(fullNameField);
-
     // Add a separate staff login button.
     javax.swing.JButton staffButton =
             new javax.swing.JButton("Staff Login");
+            staffButton.setBackground(new java.awt.Color(185, 28, 28)); // same red as student button
+            staffButton.setForeground(java.awt.Color.WHITE);
+            staffButton.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+            staffButton.setFocusPainted(false);
+            staffButton.setPreferredSize(new java.awt.Dimension(100, 26));
+staffButton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
     staffButton.addActionListener(
             e -> attemptStaffLogin());
 
@@ -58,14 +101,21 @@ public javax.swing.JPanel attachToPortal(portalFrame owner) {
             new java.awt.FlowLayout());
     staffRow.setBackground(jPanel2.getBackground());
     staffRow.add(staffButton);
+    
+    
 
     // Assemble the login screen.
     javax.swing.JPanel loginBox = new javax.swing.JPanel(
             new java.awt.BorderLayout());
     loginBox.setBackground(jPanel2.getBackground());
-    loginBox.add(nameRow, java.awt.BorderLayout.NORTH);
     loginBox.add(jPanel2, java.awt.BorderLayout.CENTER);
     loginBox.add(staffRow, java.awt.BorderLayout.SOUTH);
+    
+    javax.swing.JLabel title = new javax.swing.JLabel("Guitar Hub", javax.swing.SwingConstants.CENTER);
+    title.setFont(new java.awt.Font("Berlin Sans FB", java.awt.Font.BOLD, 28));
+    title.setForeground(new java.awt.Color(185, 28, 28));
+    title.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 10, 0));
+    loginBox.add(title, java.awt.BorderLayout.NORTH);
 
     // Center the login UI inside the main window.
     javax.swing.JPanel centered = new javax.swing.JPanel(
@@ -156,6 +206,7 @@ private void attemptStaffLogin() {
         jPasswordField4 = new javax.swing.JPasswordField();
         jPasswordField3 = new javax.swing.JPasswordField();
         jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
 
         jTextArea4.setColumns(20);
         jTextArea4.setRows(5);
@@ -165,6 +216,9 @@ private void attemptStaffLogin() {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(null);
 
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel5.setText("Student Login");
 
         jPasswordField1.setText("jPasswordField1");
@@ -177,6 +231,7 @@ private void attemptStaffLogin() {
         jLabel2.setText("Password:");
 
         jButton1.setBackground(new java.awt.Color(185, 28, 28));
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Login");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
@@ -190,7 +245,12 @@ private void attemptStaffLogin() {
         jPasswordField3.setText("jPasswordField1");
         jPasswordField3.addActionListener(this::jPasswordField3ActionPerformed);
 
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setText("Staff Login");
+
+        jLabel7.setBackground(new java.awt.Color(185, 28, 28));
+        jLabel7.setFont(new java.awt.Font("Berlin Sans FB", 0, 36)); // NOI18N
+        jLabel7.setText("jLabel7");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -202,14 +262,16 @@ private void attemptStaffLogin() {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(12, 12, 12)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 219, Short.MAX_VALUE)
+                                .addGap(29, 29, 29)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jPasswordField2)
-                                    .addComponent(jPasswordField1, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPasswordField2, javax.swing.GroupLayout.DEFAULT_SIZE, 217, Short.MAX_VALUE)
+                                    .addComponent(jPasswordField1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                                     .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(211, 211, 211))
                             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -221,32 +283,38 @@ private void attemptStaffLogin() {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addGap(36, 36, 36)
-                                .addComponent(jPasswordField3))
+                                .addComponent(jPasswordField3, javax.swing.GroupLayout.DEFAULT_SIZE, 408, Short.MAX_VALUE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jPasswordField4)))
+                                .addComponent(jPasswordField4, javax.swing.GroupLayout.DEFAULT_SIZE, 408, Short.MAX_VALUE)))
                         .addGap(202, 202, 202))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel7)
+                .addGap(342, 342, 342))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(jLabel7)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(26, 26, 26)
+                        .addGap(97, 97, 97)
                         .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
+                        .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jPasswordField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(365, 365, 365)
                 .addComponent(jButton1)
                 .addGap(36, 36, 36)
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -262,14 +330,14 @@ private void attemptStaffLogin() {
         );
 
         getContentPane().add(jPanel2);
-        jPanel2.setBounds(0, 0, 490, 380);
+        jPanel2.setBounds(0, 10, 510, 470);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
         // TODO add your handling code here:
-attemptStudentLogin();
+        attemptStudentLogin();
     }//GEN-LAST:event_jPasswordField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -318,6 +386,7 @@ attemptStudentLogin();
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JPasswordField jPasswordField2;

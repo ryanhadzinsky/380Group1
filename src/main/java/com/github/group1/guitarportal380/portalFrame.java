@@ -39,72 +39,123 @@ private static final java.nio.file.Path EXCEL_PATH =
      */
     public portalFrame() {
         initComponents();
+        fillImage(jLabel1, guitarBasicsPanel);
+        fillImage(jLabel2, commonChordsPanel);
+        fillImage(jLabel3, basicTheoryPanel);
+        fillImage(jLabel4, scalesPanel);
+        fillImage(jLabel5, barreChordsPanel);
+        fillImage(jLabel6, intermediateTheoryPanel);
+        fillImage(jLabel7, compositionPanel);
+        fillImage(jLabel8, fingerstyleTechniques);
+        fillImage(jLabel9, advancedTheoryPanel);
         
+        centerCard(beginnerStudentList, "card4");
+        centerCard(intermediateStudentList, "card5");
+        centerCard(advancedStudentList, "card6");
+        centerCard(studentLevelSelect, "card7");
+        centerCard(beginnerClassSelection, "card8");
+        centerCard(intermediateClassSelection, "card9");
+        centerCard(advancedClassSelection, "card10");
+        centerCard(instructorSelection, "card11");
+        centerCard(cartPanel, "card12");
+        centerCard(checkoutPanel, "card13");
+
+setMinimumSize(new java.awt.Dimension(800, 600));
         
-// Replace the OLD login panel with the NEW LoginPage UI.
-newLoginView = new LoginPage();
+    // Staff class overview: center everything and stop the title being cut off.
+    staffClassOverview.removeAll();
+    staffClassOverview.setLayout(new java.awt.GridBagLayout());
 
-javax.swing.JPanel loginScreen =
-        newLoginView.attachToPortal(this);
+    classOverviewLabel.setPreferredSize(null);
+    classOverviewLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+    selectClassToViewLabel.setPreferredSize(null);
+    selectClassToViewLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-// Remove the old login screen permanently from CardLayout.
-getContentPane().remove(loginPanel);
+    java.awt.Dimension levelBtn = new java.awt.Dimension(180, 42);
+    beginnerButton.setPreferredSize(levelBtn);
+    intermediateButton.setPreferredSize(levelBtn);
+    advancedButton.setPreferredSize(levelBtn);
+    logoutButton.setPreferredSize(levelBtn);
 
-// Add the new login screen with the original card name.
-getContentPane().add(loginScreen, "card2");
+    java.awt.GridBagConstraints gc = new java.awt.GridBagConstraints();
+    gc.gridx = 0;
+    gc.insets = new java.awt.Insets(12, 0, 12, 0);
 
-// The separate JFrame is no longer needed.
-newLoginView.dispose();
+    gc.gridy = 0; staffClassOverview.add(classOverviewLabel, gc);
+    gc.gridy = 1; staffClassOverview.add(selectClassToViewLabel, gc);
 
-// Configure the shopping cart's existing scroll pane.
-cartSummary.setEditable(false);
-cartSummary.setFont(new java.awt.Font(
-        "Monospaced", java.awt.Font.PLAIN, 16));
+    gc.insets = new java.awt.Insets(14, 0, 14, 0);
+    gc.gridy = 2; staffClassOverview.add(beginnerButton, gc);
+    gc.gridy = 3; staffClassOverview.add(intermediateButton, gc);
+    gc.gridy = 4; staffClassOverview.add(advancedButton, gc);
 
-setupCart();
+    gc.insets = new java.awt.Insets(40, 0, 12, 0);   // extra space above Logout
+    gc.gridy = 5; staffClassOverview.add(logoutButton, gc);
+        
+    // Replace the OLD login panel with the NEW LoginPage UI.
+    newLoginView = new LoginPage();
 
-// Add navigation to the difficulty buttons.
-Beginner.addActionListener(
-        e -> chooseDifficulty("Beginner", "card8"));
+    javax.swing.JPanel loginScreen =
+            newLoginView.attachToPortal(this);
 
-jToggleButton2.addActionListener(
-        e -> chooseDifficulty("Intermediate", "card9"));
+    // Remove the old login screen permanently from CardLayout.
+    getContentPane().remove(loginPanel);
 
-jToggleButton3.addActionListener(
-        e -> chooseDifficulty("Advanced", "card10"));
+    // Add the new login screen with the original card name.
+    getContentPane().add(loginScreen, "card2");
+
+    // The separate JFrame is no longer needed.
+    newLoginView.dispose();
+
+    // Configure the shopping cart's existing scroll pane.
+    cartSummary.setEditable(false);
+    cartSummary.setFont(new java.awt.Font(
+            "Monospaced", java.awt.Font.PLAIN, 16));
+
+    setupCart();
+
+    // Add navigation to the difficulty buttons.
+    Beginner.addActionListener(
+            e -> chooseDifficulty("Beginner", "card8"));
+
+    jToggleButton2.addActionListener(
+            e -> chooseDifficulty("Intermediate", "card9"));
+
+    jToggleButton3.addActionListener(
+            e -> chooseDifficulty("Advanced", "card10"));
 
 
 
-// Staff navigation and class lists.
-advancedButton.addActionListener(e -> showStaffList("Advanced"));
-backToClassOverview.addActionListener(e -> showCard("card3"));
-backToClassOverview2.addActionListener(e -> showCard("card3"));
+    // Staff navigation and class lists.
+    advancedButton.addActionListener(e -> showStaffList("Advanced"));
+    backToClassOverview.addActionListener(e -> showCard("card3"));
+    backToClassOverview2.addActionListener(e -> showCard("card3"));
 
-boxClasses.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
-    "All Classes", "Scales", "Barre Chords", "Intermediate Theory"
-}));
+    boxClasses.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+        "All Classes", "Scales", "Barre Chords", "Intermediate Theory"
+    }));
 
-boxClasses1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
-    "All Classes", "Composition", "Fingerstyle Techniques", "Advanced Theory"
-}));
+    boxClasses1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+        "All Classes", "Composition", "Fingerstyle Techniques", "Advanced Theory"
+    }));
 
-boxClasses1.addActionListener(e -> {
-    if (!loggedInStaff.isBlank()) showStaffList("Advanced");
-});
+    boxClasses1.addActionListener(e -> {
+        if (!loggedInStaff.isBlank()) showStaffList("Advanced");
+    });
 
-// The three instructor accounts.
-cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
-    "Select Instructor", "Dr. Smith", "Prof. Lee", "Ms. Garcia"
-}));
+    // The three instructor accounts.
+    cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+        "Select Instructor", "Dr. Smith", "Prof. Lee", "Ms. Garcia"
+    }));
 
-// Payment processing is NOT implemented: don't accept card data.
-cardTextField.setEnabled(false);
-cvvTextField.setEnabled(false);
-billingAddressTextField.setEnabled(false);
-zipCodeTextField.setEnabled(false);
+    // Payment processing is NOT implemented: don't accept card data.
+    cardTextField.setEnabled(false);
+    cvvTextField.setEnabled(false);
+    billingAddressTextField.setEnabled(false);
+    zipCodeTextField.setEnabled(false);
 
-cardTextField.setToolTipText("Registration demo: no payment processed");
-cvvTextField.setToolTipText("Registration demo: no payment processed");
+    cardTextField.setToolTipText("Registration demo: no payment processed");
+    cvvTextField.setToolTipText("Registration demo: no payment processed");
 
 // Create staff accounts if they do not already exist.
 try {
@@ -133,7 +184,7 @@ try {
 }
 
 
-        java.awt.Dimension size = new java.awt.Dimension(1000, 700);
+        java.awt.Dimension size = new java.awt.Dimension(1000, 800);
         for (java.awt.Component c : getContentPane().getComponents()) {
             if (c instanceof javax.swing.JPanel) {
                 c.setPreferredSize(size);
@@ -245,11 +296,63 @@ advancedStudentTable.getTableHeader()
                 "Could not load students:\n" + ex.getMessage());
     }
 }
-    
+
+ // Paints its image to fill the whole label, cropping the overflow
+// instead of stretching it.
+private static class FillLabel extends javax.swing.JLabel {
+    private final java.awt.Image img;
+
+    FillLabel(javax.swing.Icon icon) {
+        img = ((javax.swing.ImageIcon) icon).getImage();
+    }
+
+    @Override
+    protected void paintComponent(java.awt.Graphics g) {
+        int w = getWidth(), h = getHeight();
+        int iw = img.getWidth(null), ih = img.getHeight(null);
+        if (iw <= 0 || ih <= 0) return;
+        double s = Math.min((double) w / iw, (double) h / ih);
+        int dw = (int) Math.ceil(iw * s), dh = (int) Math.ceil(ih * s);
+        java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+        g2.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
+                java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh, this);
+        g2.dispose();
+    }
+}
+
+private void fillImage(javax.swing.JLabel old, javax.swing.JPanel panel) {
+    FillLabel fill = new FillLabel(old.getIcon());
+    fill.setAlignmentX(0.5F);
+    fill.setPreferredSize(new java.awt.Dimension(10, 210));
+    fill.setMinimumSize(new java.awt.Dimension(10, 100));
+    fill.setMaximumSize(new java.awt.Dimension(
+            Integer.MAX_VALUE, Integer.MAX_VALUE));
+    int index = panel.getComponentZOrder(old);
+    panel.remove(old);
+    panel.add(fill, index);
+}
         
+private final java.util.Deque<String> history = new java.util.ArrayDeque<>();
+private String currentCard = "";
+
 private void showCard(String card) {
+    if (card.equals(currentCard)) return;
+
+    // Don't remember the login screen as somewhere to go back to.
+    if (!currentCard.isEmpty() &&!"card2".equals(currentCard)) {
+        history.push(currentCard);
+    }
+    currentCard = card;
     ((java.awt.CardLayout) getContentPane().getLayout())
             .show(getContentPane(), card);
+}
+
+private void goBack() {
+    if (history.isEmpty()) return;
+    currentCard = history.pop();
+    ((java.awt.CardLayout) getContentPane().getLayout())
+            .show(getContentPane(), currentCard);
 }
 
 // Clicking a course records it before showing instructors.
@@ -304,6 +407,19 @@ private void setUpPanelClicks() {
     makeClickable(advancedTheory, "Advanced Theory");
 }
 
+    // Wraps a card so it stays centered when the window is resized.
+    private void centerCard(javax.swing.JPanel panel, String name) {
+    getContentPane().remove(panel);
+    panel.setVisible(true);
+    panel.setPreferredSize(new java.awt.Dimension(1000, 800));
+
+    javax.swing.JPanel wrapper =
+            new javax.swing.JPanel(new java.awt.GridBagLayout());
+    wrapper.setBackground(panel.getBackground());
+    wrapper.add(panel);
+
+    getContentPane().add(wrapper, name);
+}
 
 
 // Fields and methods belong inside portalFrame, OUTSIDE its constructor.
@@ -631,7 +747,6 @@ private void sendReceipt() {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
         loginPanel = new javax.swing.JPanel();
         loginBackgroundPanel = new javax.swing.JPanel();
@@ -672,6 +787,7 @@ private void sendReceipt() {
         intermediateDescription = new javax.swing.JLabel();
         years1 = new javax.swing.JLabel();
         intermediateLevelIcon = new javax.swing.JLabel();
+        levelSelectLogout = new javax.swing.JButton();
         beginnerStudentList = new javax.swing.JPanel();
         begnnerStudentListLabel = new javax.swing.JLabel();
         guitarTypeLabel = new javax.swing.JLabel();
@@ -753,12 +869,14 @@ private void sendReceipt() {
         instructorSelection = new javax.swing.JPanel();
         instructorLabel = new javax.swing.JLabel();
         cmbInstructor = new javax.swing.JComboBox<>();
-        btnSelect = new javax.swing.JButton();
+        InstructorSelectBackButton = new javax.swing.JButton();
         lblResult = new javax.swing.JLabel();
+        btnSelect1 = new javax.swing.JButton();
         cartPanel = new javax.swing.JPanel();
         checkoutButton2 = new javax.swing.JButton();
         reviewCartLabel2 = new javax.swing.JLabel();
         cartScrollPanel2 = new javax.swing.JScrollPane();
+        checkoutBackButton = new javax.swing.JButton();
         checkoutPanel = new javax.swing.JPanel();
         cvvLabel = new javax.swing.JLabel();
         emailLabel = new javax.swing.JLabel();
@@ -824,7 +942,7 @@ private void sendReceipt() {
                 .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(passwordScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 78, Short.MAX_VALUE)
                     .addComponent(userScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 226, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 1226, Short.MAX_VALUE)
                 .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -871,7 +989,7 @@ private void sendReceipt() {
         loginPanel.setLayout(loginPanelLayout);
         loginPanelLayout.setHorizontalGroup(
             loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1000, Short.MAX_VALUE)
+            .addGap(0, 1996, Short.MAX_VALUE)
             .addGroup(loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(loginBackgroundPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(loginPanelLayout.createSequentialGroup()
@@ -880,7 +998,7 @@ private void sendReceipt() {
         );
         loginPanelLayout.setVerticalGroup(
             loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 932, Short.MAX_VALUE)
+            .addGap(0, 1624, Short.MAX_VALUE)
             .addGroup(loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(loginPanelLayout.createSequentialGroup()
                     .addComponent(loginBackgroundPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -894,8 +1012,9 @@ private void sendReceipt() {
         staffClassOverview.setBackground(new java.awt.Color(255, 255, 255));
         staffClassOverview.setPreferredSize(new java.awt.Dimension(1000, 700));
 
-        classOverviewLabel.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        classOverviewLabel.setFont(new java.awt.Font("Berlin Sans FB", 1, 36)); // NOI18N
         classOverviewLabel.setText("Class Overview");
+        classOverviewLabel.setPreferredSize(new java.awt.Dimension(257, 45));
 
         selectClassToViewLabel.setText("Select a class level to view:");
 
@@ -923,46 +1042,40 @@ private void sendReceipt() {
         staffClassOverview.setLayout(staffClassOverviewLayout);
         staffClassOverviewLayout.setHorizontalGroup(
             staffClassOverviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffClassOverviewLayout.createSequentialGroup()
-                .addGap(0, 1184, Short.MAX_VALUE)
-                .addComponent(selectClassToViewLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(72, 72, 72))
             .addGroup(staffClassOverviewLayout.createSequentialGroup()
                 .addGroup(staffClassOverviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(staffClassOverviewLayout.createSequentialGroup()
-                        .addGap(196, 196, 196)
-                        .addComponent(advancedButton))
-                    .addGroup(staffClassOverviewLayout.createSequentialGroup()
-                        .addGap(189, 189, 189)
+                        .addGap(619, 619, 619)
                         .addGroup(staffClassOverviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(intermediateButton)
-                            .addGroup(staffClassOverviewLayout.createSequentialGroup()
-                                .addGap(12, 12, 12)
-                                .addComponent(logoutButton))))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffClassOverviewLayout.createSequentialGroup()
+                                .addComponent(logoutButton)
+                                .addGap(11, 11, 11))
+                            .addComponent(beginnerButton, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(advancedButton, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(staffClassOverviewLayout.createSequentialGroup()
-                        .addGap(199, 199, 199)
-                        .addComponent(beginnerButton))
-                    .addGroup(staffClassOverviewLayout.createSequentialGroup()
-                        .addGap(179, 179, 179)
-                        .addComponent(classOverviewLabel)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(481, 481, 481)
+                        .addGroup(staffClassOverviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(classOverviewLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(selectClassToViewLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(1258, Short.MAX_VALUE))
         );
         staffClassOverviewLayout.setVerticalGroup(
             staffClassOverviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(staffClassOverviewLayout.createSequentialGroup()
-                .addGap(57, 57, 57)
+                .addGap(61, 61, 61)
                 .addComponent(classOverviewLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(4, 4, 4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(selectClassToViewLabel)
-                .addGap(37, 37, 37)
+                .addGap(52, 52, 52)
                 .addComponent(beginnerButton)
-                .addGap(22, 22, 22)
+                .addGap(59, 59, 59)
                 .addComponent(intermediateButton)
-                .addGap(18, 18, 18)
+                .addGap(67, 67, 67)
                 .addComponent(advancedButton)
-                .addGap(22, 22, 22)
+                .addGap(79, 79, 79)
                 .addComponent(logoutButton)
-                .addContainerGap(598, Short.MAX_VALUE))
+                .addContainerGap(1142, Short.MAX_VALUE))
         );
 
         getContentPane().add(staffClassOverview, "card3");
@@ -1034,7 +1147,7 @@ private void sendReceipt() {
                 .addComponent(beginnerDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
                 .addComponent(years)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 72, Short.MAX_VALUE)
                 .addComponent(Beginner)
                 .addGap(37, 37, 37))
         );
@@ -1079,9 +1192,7 @@ private void sendReceipt() {
                         .addComponent(expertDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(77, 77, 77))
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jToggleButton3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(expertLevelIcon, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(expertLevelIcon)
                         .addGap(0, 0, Short.MAX_VALUE))))
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1090,7 +1201,10 @@ private void sendReceipt() {
                         .addComponent(years2))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(20, 20, 20)
-                        .addComponent(expertIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(expertIcon, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jToggleButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
@@ -1103,7 +1217,7 @@ private void sendReceipt() {
                 .addComponent(expertDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39)
                 .addComponent(years2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                 .addComponent(jToggleButton3)
                 .addGap(38, 38, 38))
         );
@@ -1172,24 +1286,32 @@ private void sendReceipt() {
                 .addComponent(years1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
                 .addComponent(jToggleButton2)
-                .addGap(33, 33, 33))
+                .addGap(37, 37, 37))
         );
+
+        levelSelectLogout.setBackground(new java.awt.Color(204, 0, 0));
+        levelSelectLogout.setForeground(new java.awt.Color(255, 255, 255));
+        levelSelectLogout.setText("Logout");
+        levelSelectLogout.addActionListener(this::levelSelectLogoutActionPerformed);
 
         javax.swing.GroupLayout studentLevelSelectLayout = new javax.swing.GroupLayout(studentLevelSelect);
         studentLevelSelect.setLayout(studentLevelSelectLayout);
         studentLevelSelectLayout.setHorizontalGroup(
             studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, studentLevelSelectLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addContainerGap(1006, Short.MAX_VALUE)
                 .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel10)
+                    .addComponent(levelSelectLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(studentLevelSelectLayout.createSequentialGroup()
-                        .addGap(12, 12, 12)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(studentLevelSelectLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel10)
+                            .addGroup(studentLevelSelectLayout.createSequentialGroup()
+                                .addGap(12, 12, 12)
+                                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addGap(54, 54, 54))
         );
         studentLevelSelectLayout.setVerticalGroup(
@@ -1202,7 +1324,9 @@ private void sendReceipt() {
                     .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 526, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(82, Short.MAX_VALUE))
+                .addGap(37, 37, 37)
+                .addComponent(levelSelectLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(911, Short.MAX_VALUE))
         );
 
         getContentPane().add(studentLevelSelect, "card7");
@@ -1264,7 +1388,7 @@ private void sendReceipt() {
                     .addGroup(beginnerStudentListLayout.createSequentialGroup()
                         .addGap(237, 237, 237)
                         .addComponent(beginnerStudentListScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(307, Short.MAX_VALUE))
+                .addContainerGap(1307, Short.MAX_VALUE))
         );
         beginnerStudentListLayout.setVerticalGroup(
             beginnerStudentListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1294,10 +1418,8 @@ private void sendReceipt() {
         intermediateStudentListScroll.setBackground(new java.awt.Color(255, 255, 255));
         intermediateStudentListScroll.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(185, 28, 28)));
 
-        intermediateStudentTable.setBackground(new java.awt.Color(255, 255, 255));
         intermediateStudentTable.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(185, 28, 28)));
         intermediateStudentTable.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        intermediateStudentTable.setForeground(new java.awt.Color(0, 0, 0));
         intermediateStudentTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -1332,12 +1454,12 @@ private void sendReceipt() {
             .addGroup(intermediateStudentListLayout.createSequentialGroup()
                 .addGap(97, 97, 97)
                 .addComponent(backToClassOverview1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-                .addComponent(intermediateStudentListLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 677, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 180, Short.MAX_VALUE)
+                .addComponent(intermediateStudentListLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 837, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 182, Short.MAX_VALUE)
                 .addComponent(intermediateClassLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(boxClasses, 0, 348, Short.MAX_VALUE)
+                .addComponent(boxClasses, 0, 508, Short.MAX_VALUE)
                 .addGap(20, 20, 20))
             .addComponent(intermediateStudentListScroll)
         );
@@ -1350,7 +1472,7 @@ private void sendReceipt() {
                     .addComponent(intermediateStudentListLabel)
                     .addComponent(backToClassOverview1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(intermediateStudentListScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 882, Short.MAX_VALUE))
+                .addComponent(intermediateStudentListScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 1574, Short.MAX_VALUE))
         );
 
         getContentPane().add(intermediateStudentList, "card5");
@@ -1378,9 +1500,7 @@ private void sendReceipt() {
         advancedStudentListScroll.setBackground(new java.awt.Color(255, 255, 255));
         advancedStudentListScroll.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(185, 28, 28)));
 
-        advancedStudentTable.setBackground(new java.awt.Color(255, 255, 255));
         advancedStudentTable.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        advancedStudentTable.setForeground(new java.awt.Color(0, 0, 0));
         advancedStudentTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -1405,9 +1525,9 @@ private void sendReceipt() {
                     .addGroup(advancedStudentListLayout.createSequentialGroup()
                         .addGap(111, 111, 111)
                         .addComponent(backToClassOverview2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-                        .addComponent(advancedStudentListLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 582, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 342, Short.MAX_VALUE)
+                        .addComponent(advancedStudentListLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 904, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 344, Short.MAX_VALUE)
                         .addComponent(advancedClassLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(boxClasses1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -1476,6 +1596,7 @@ private void sendReceipt() {
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/images.jpg"))); // NOI18N
         jLabel2.setText("jLabel2");
         jLabel2.setAlignmentX(0.5F);
+        jLabel2.setPreferredSize(new java.awt.Dimension(232, 140));
         commonChordsPanel.add(jLabel2);
 
         commonChordsDescription.setForeground(new java.awt.Color(255, 255, 255));
@@ -1557,7 +1678,7 @@ private void sendReceipt() {
                     .addGroup(beginnerClassSelectionLayout.createSequentialGroup()
                         .addGap(94, 94, 94)
                         .addComponent(beginnerClassContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 770, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(478, Short.MAX_VALUE))
+                .addContainerGap(1132, Short.MAX_VALUE))
         );
         beginnerClassSelectionLayout.setVerticalGroup(
             beginnerClassSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1576,7 +1697,7 @@ private void sendReceipt() {
                     .addComponent(commonChordsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(basicTheoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(guitarBasicsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(648, Short.MAX_VALUE))
+                .addContainerGap(930, Short.MAX_VALUE))
         );
 
         getContentPane().add(beginnerClassSelection, "card8");
@@ -1703,7 +1824,7 @@ private void sendReceipt() {
                         .addComponent(barreChordsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(117, 117, 117)
                         .addComponent(intermediateTheoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(643, Short.MAX_VALUE))
+                .addContainerGap(1132, Short.MAX_VALUE))
         );
         intermediateClassSelectionLayout.setVerticalGroup(
             intermediateClassSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1722,7 +1843,7 @@ private void sendReceipt() {
                     .addComponent(barreChordsLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(intermediateTheoryLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(scalesLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(238, Short.MAX_VALUE))
+                .addContainerGap(930, Short.MAX_VALUE))
         );
 
         getContentPane().add(intermediateClassSelection, "card9");
@@ -1849,7 +1970,7 @@ private void sendReceipt() {
                         .addComponent(fingerstyle)
                         .addGap(94, 94, 94)
                         .addComponent(advancedTheory, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(643, Short.MAX_VALUE))
+                .addContainerGap(1132, Short.MAX_VALUE))
         );
         advancedClassSelectionLayout.setVerticalGroup(
             advancedClassSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1868,7 +1989,7 @@ private void sendReceipt() {
                     .addComponent(fingerstyle, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(advancedTheory, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(composition, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(238, Short.MAX_VALUE))
+                .addContainerGap(930, Short.MAX_VALUE))
         );
 
         getContentPane().add(advancedClassSelection, "card10");
@@ -1882,13 +2003,18 @@ private void sendReceipt() {
         cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Dr. Smith", "Prof. Lee", "Ms. Garcia", " " }));
         cmbInstructor.addActionListener(this::cmbInstructorActionPerformed);
 
-        btnSelect.setBackground(new java.awt.Color(185, 28, 28));
-        btnSelect.setForeground(new java.awt.Color(255, 255, 255));
-        btnSelect.setText("OK");
-        btnSelect.addActionListener(this::btnSelectActionPerformed);
+        InstructorSelectBackButton.setBackground(new java.awt.Color(185, 28, 28));
+        InstructorSelectBackButton.setForeground(new java.awt.Color(255, 255, 255));
+        InstructorSelectBackButton.setText("Go Back");
+        InstructorSelectBackButton.addActionListener(this::InstructorSelectBackButtonActionPerformed);
 
         lblResult.setFont(new java.awt.Font("Berlin Sans FB Demi", 0, 12)); // NOI18N
         lblResult.setText("Instructor Details");
+
+        btnSelect1.setBackground(new java.awt.Color(185, 28, 28));
+        btnSelect1.setForeground(new java.awt.Color(255, 255, 255));
+        btnSelect1.setText("OK");
+        btnSelect1.addActionListener(this::btnSelect1ActionPerformed);
 
         javax.swing.GroupLayout instructorSelectionLayout = new javax.swing.GroupLayout(instructorSelection);
         instructorSelection.setLayout(instructorSelectionLayout);
@@ -1900,15 +2026,17 @@ private void sendReceipt() {
                         .addGap(272, 272, 272)
                         .addComponent(instructorLabel))
                     .addGroup(instructorSelectionLayout.createSequentialGroup()
-                        .addGap(414, 414, 414)
-                        .addComponent(cmbInstructor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(instructorSelectionLayout.createSequentialGroup()
                         .addGap(441, 441, 441)
-                        .addComponent(lblResult))
+                        .addGroup(instructorSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblResult)
+                            .addGroup(instructorSelectionLayout.createSequentialGroup()
+                                .addGap(11, 11, 11)
+                                .addComponent(btnSelect1, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(InstructorSelectBackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(instructorSelectionLayout.createSequentialGroup()
-                        .addGap(455, 455, 455)
-                        .addComponent(btnSelect, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(792, Short.MAX_VALUE))
+                        .addGap(400, 400, 400)
+                        .addComponent(cmbInstructor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(1281, Short.MAX_VALUE))
         );
         instructorSelectionLayout.setVerticalGroup(
             instructorSelectionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1919,9 +2047,11 @@ private void sendReceipt() {
                 .addComponent(cmbInstructor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(lblResult, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(151, 151, 151)
-                .addComponent(btnSelect, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(450, Short.MAX_VALUE))
+                .addGap(163, 163, 163)
+                .addComponent(btnSelect1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(50, 50, 50)
+                .addComponent(InstructorSelectBackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(1048, Short.MAX_VALUE))
         );
 
         getContentPane().add(instructorSelection, "card11");
@@ -1934,7 +2064,6 @@ private void sendReceipt() {
         checkoutButton2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkoutButton2.setForeground(new java.awt.Color(255, 255, 255));
         checkoutButton2.setText("Checkout");
-        checkoutButton2.setOpaque(true);
         checkoutButton2.addActionListener(this::checkoutButton2ActionPerformed);
 
         reviewCartLabel2.setBackground(new java.awt.Color(185, 28, 28));
@@ -1945,19 +2074,31 @@ private void sendReceipt() {
         reviewCartLabel2.setOpaque(true);
 
         cartScrollPanel2.setBackground(new java.awt.Color(255, 0, 51));
+        cartScrollPanel2.addMouseWheelListener(this::cartScrollPanel2MouseWheelMoved);
+
+        checkoutBackButton.setBackground(new java.awt.Color(185, 28, 28));
+        checkoutBackButton.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkoutBackButton.setForeground(new java.awt.Color(255, 255, 255));
+        checkoutBackButton.setText("Go Back");
+        checkoutBackButton.addActionListener(this::checkoutBackButtonActionPerformed);
 
         javax.swing.GroupLayout cartPanelLayout = new javax.swing.GroupLayout(cartPanel);
         cartPanel.setLayout(cartPanelLayout);
         cartPanelLayout.setHorizontalGroup(
             cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(cartPanelLayout.createSequentialGroup()
-                .addContainerGap(467, Short.MAX_VALUE)
+                .addGap(294, 294, 294)
                 .addGroup(cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(checkoutButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(cartPanelLayout.createSequentialGroup()
+                            .addComponent(checkoutBackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(checkoutButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(cartScrollPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 562, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(reviewCartLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(478, Short.MAX_VALUE))
+                    .addGroup(cartPanelLayout.createSequentialGroup()
+                        .addComponent(reviewCartLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(388, 388, 388)))
+                .addGap(1140, 1140, 1140))
         );
         cartPanelLayout.setVerticalGroup(
             cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1967,8 +2108,10 @@ private void sendReceipt() {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(cartScrollPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 311, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(checkoutButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(378, Short.MAX_VALUE))
+                .addGroup(cartPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(checkoutButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(checkoutBackButton, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(1070, Short.MAX_VALUE))
         );
 
         getContentPane().add(cartPanel, "card12");
@@ -2046,7 +2189,7 @@ private void sendReceipt() {
                             .addComponent(cvvTextField)
                             .addComponent(billingAddressTextField)
                             .addComponent(zipCodeTextField)
-                            .addComponent(emailTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 1123, Short.MAX_VALUE)))
+                            .addComponent(emailTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 1612, Short.MAX_VALUE)))
                     .addGroup(checkoutPanelLayout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(confirmButton)))
@@ -2077,7 +2220,7 @@ private void sendReceipt() {
                     .addComponent(billingAddressLabel))
                 .addGroup(checkoutPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(checkoutPanelLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 463, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 1183, Short.MAX_VALUE)
                         .addGroup(checkoutPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(emailTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(emailLabel)))
@@ -2099,12 +2242,12 @@ private void sendReceipt() {
 
     private void basicBackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_basicBackButtonActionPerformed
         // TODO add your handling code here:
-        ((java.awt.CardLayout) getContentPane().getLayout()).show(getContentPane(), "card7");
+        showCard("card7");
     }//GEN-LAST:event_basicBackButtonActionPerformed
 
     private void intermediateBackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_intermediateBackButtonActionPerformed
         // TODO add your handling code here:
-        ((java.awt.CardLayout) getContentPane().getLayout()).show(getContentPane(), "card7");
+        showCard("card7");
     }//GEN-LAST:event_intermediateBackButtonActionPerformed
 
     private void boxClassesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxClassesActionPerformed
@@ -2143,13 +2286,22 @@ showCard("card2");
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbInstructorActionPerformed
 
-    private void btnSelectActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSelectActionPerformed
+    private void InstructorSelectBackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InstructorSelectBackButtonActionPerformed
         // TODO add your handling code here:
-        confirmCourseInstructor();
+        // Forget the half-finished pick so a re-login doesn't jump back here.
+        selectedClass = "";
+        selectedInstructor = "";
+        try {
+            saveDraft();
+        } catch (Exception ex) {
+            showError(ex);
+        }
+
+        // Back to Beginner / Intermediate / Advanced class selection.
+        showCard(difficulty.isBlank() ? "card7" : levelCard(difficulty));
 
 
-
-    }//GEN-LAST:event_btnSelectActionPerformed
+    }//GEN-LAST:event_InstructorSelectBackButtonActionPerformed
 
     private void confirmButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmButtonActionPerformed
         // TODO add your handling code here:
@@ -2206,7 +2358,7 @@ try {
 
     private void advancedBackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_advancedBackButtonActionPerformed
         // TODO add your handling code here:
-       ((java.awt.CardLayout) getContentPane().getLayout()).show(getContentPane(), "card7");
+       showCard("card7");
 
     }//GEN-LAST:event_advancedBackButtonActionPerformed
 
@@ -2244,6 +2396,27 @@ try {
         loadClassStudents(studentTable, "Beginner", guitarTypeComboBox);
     }//GEN-LAST:event_guitarTypeComboBoxActionPerformed
 
+    private void checkoutBackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkoutBackButtonActionPerformed
+    showCard(difficulty.isBlank() ? "card7" : levelCard(difficulty));        // TODO add your handling code here:
+    }//GEN-LAST:event_checkoutBackButtonActionPerformed
+
+    private void levelSelectLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_levelSelectLogoutActionPerformed
+        // TODO add your handling code here:
+    registrationId = "";
+    loggedInStaff = "";
+    newLoginView.clearCredentials();
+    showCard("card2");
+    }//GEN-LAST:event_levelSelectLogoutActionPerformed
+
+    private void cartScrollPanel2MouseWheelMoved(java.awt.event.MouseWheelEvent evt) {//GEN-FIRST:event_cartScrollPanel2MouseWheelMoved
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cartScrollPanel2MouseWheelMoved
+
+    private void btnSelect1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSelect1ActionPerformed
+        // TODO add your handling code here:
+        confirmCourseInstructor();
+    }//GEN-LAST:event_btnSelect1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2271,6 +2444,7 @@ try {
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JToggleButton Beginner;
+    private javax.swing.JButton InstructorSelectBackButton;
     private javax.swing.JPanel IntermediateClassContainer;
     private javax.swing.JButton advancedBackButton;
     private javax.swing.JButton advancedButton;
@@ -2311,11 +2485,12 @@ try {
     private javax.swing.JTextField billingAddressTextField;
     private javax.swing.JComboBox<String> boxClasses;
     private javax.swing.JComboBox<String> boxClasses1;
-    private javax.swing.JButton btnSelect;
+    private javax.swing.JButton btnSelect1;
     private javax.swing.JLabel cardLabel;
     private javax.swing.JTextField cardTextField;
     private javax.swing.JPanel cartPanel;
     private javax.swing.JScrollPane cartScrollPanel2;
+    private javax.swing.JButton checkoutBackButton;
     private javax.swing.JButton checkoutButton2;
     private javax.swing.JPanel checkoutPanel;
     private javax.swing.JLabel classOverviewLabel;
@@ -2389,6 +2564,7 @@ try {
     private javax.swing.JLabel lNameLabel;
     private javax.swing.JTextField lNameTextField;
     private javax.swing.JLabel lblResult;
+    private javax.swing.JButton levelSelectLogout;
     private javax.swing.JPanel loginBackgroundPanel;
     private javax.swing.JPanel loginBackgroundPanel1;
     private javax.swing.JButton loginButton;
