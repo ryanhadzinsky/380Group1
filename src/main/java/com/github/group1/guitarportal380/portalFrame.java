@@ -948,6 +948,7 @@ private void sendReceipt() {
         cardLabel = new javax.swing.JLabel();
         billingAddressLabel = new javax.swing.JLabel();
         zipCodeLabel = new javax.swing.JLabel();
+        confirmButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
@@ -2218,6 +2219,12 @@ private void sendReceipt() {
         zipCodeLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         zipCodeLabel.setText("Enter Zip Code :");
 
+        confirmButton1.setBackground(new java.awt.Color(185, 28, 28));
+        confirmButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        confirmButton1.setForeground(new java.awt.Color(255, 255, 255));
+        confirmButton1.setText("Go Back");
+        confirmButton1.addActionListener(this::confirmButton1ActionPerformed);
+
         javax.swing.GroupLayout checkoutPanelLayout = new javax.swing.GroupLayout(checkoutPanel);
         checkoutPanel.setLayout(checkoutPanelLayout);
         checkoutPanelLayout.setHorizontalGroup(
@@ -2247,6 +2254,8 @@ private void sendReceipt() {
                             .addComponent(emailTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 1612, Short.MAX_VALUE)))
                     .addGroup(checkoutPanelLayout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(confirmButton1)
+                        .addGap(26, 26, 26)
                         .addComponent(confirmButton)))
                 .addGap(48, 48, 48))
         );
@@ -2286,7 +2295,9 @@ private void sendReceipt() {
                             .addComponent(zipCodeLabel))
                         .addGap(70, 70, 70)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(confirmButton)
+                .addGroup(checkoutPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(confirmButton)
+                    .addComponent(confirmButton1))
                 .addGap(12, 12, 12))
         );
 
@@ -2472,6 +2483,11 @@ try {
         confirmCourseInstructor();
     }//GEN-LAST:event_btnSelect1ActionPerformed
 
+    private void confirmButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmButton1ActionPerformed
+        // TODO add your handling code here:
+        showCard("card12");
+    }//GEN-LAST:event_confirmButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2560,6 +2576,7 @@ try {
     private javax.swing.JPanel compositionPanel;
     private javax.swing.JLabel compositionPrice;
     private javax.swing.JButton confirmButton;
+    private javax.swing.JButton confirmButton1;
     private javax.swing.JLabel cvvLabel;
     private javax.swing.JTextField cvvTextField;
     private javax.swing.JLabel emailLabel;
